@@ -1,10 +1,9 @@
 const SUPABASE_URL = 'https://mzdcecwrrcdqlhitwgki.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_33Lpq1kOT-d7hOmGii5Nuw_0uniDpkZ';
 
-// Ініціалізація клієнта Supabase (бібліотека підключається через CDN у HTML)
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-// Форматування дати українською (наприклад: 28 листопада 2026)
+// Форматування дати українською
 function formatDateUA(isoString) {
   if (!isoString) return '';
   const date = new Date(isoString);
@@ -15,15 +14,77 @@ function formatDateUA(isoString) {
   });
 }
 
-// Завантаження налаштувань та рендер іміджевого підвалу
+// Захист від XSS
+function escapeHtml(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
+// Єдиний стандарт підвалу для всіх сторінок сайту
+function renderBaseFooter() {
+  const mount = document.getElementById('site-footer-mount');
+  if (!mount) return;
+
+  mount.innerHTML = `
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand-row">
+              <img src="./logo.svg" alt="Brandy" class="footer-logo-inverted">
+              <span class="footer-name">Brandy</span>
+            </div>
+            <p class="footer-desc" id="footer-desc">
+              Ми пишемо про маркетинг так, як його роблять: серйозно, точно і з цікавістю. Студентське медіа про український маркетинг, рекламу та комунікації.
+            </p>
+          </div>
+
+          <div>
+            <div class="footer-col-title">Видання</div>
+            <ul class="footer-links">
+              <li><a href="./index.html">Головна сторінка</a></li>
+              <li><a href="./manifesto.html">Маніфест редакції</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="footer-col-title">Стежити та писати</div>
+            <ul class="footer-links" id="footer-socials">
+              <li>
+                <a href="https://cases.media/brandy" target="_blank" rel="noopener noreferrer">
+                  CASES Media <span>↗</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 Brandy. Усі права захищено.</span>
+          <span>Працюємо за стандартами журналістської етики</span>
+        </div>
+      </div>
+    </footer>
+  `;
+}
+
+// Завантаження даних із Supabase для шапки та підвалу
 async function initFooterAndSettings() {
-  const { data: settings } = await db
+  // Спочатку миттєво малюємо каркас підвалу
+  renderBaseFooter();
+
+  const { data: settings, error } = await db
     .from('settings')
     .select('*')
     .eq('id', 1)
     .single();
 
-  if (!settings) return;
+  if (error || !settings) return;
 
   const taglineEl = document.getElementById('header-tagline');
   if (taglineEl && settings.site_tagline) {
@@ -57,27 +118,13 @@ async function initFooterAndSettings() {
       `)
       .join('');
 
-    if (settings.contact_email && settings.contact_email.trim() !== '') {
-      socialsContainer.innerHTML = linksHtml + `
-        <li>
-          <a href="mailto:${escapeHtml(settings.contact_email)}">
-            ${escapeHtml(settings.contact_email)}
-          </a>
-        </li>
-      `;
-    } else {
-      socialsContainer.innerHTML = linksHtml || '<li style="opacity:0.5">Соцмережі незабаром</li>';
+    const emailHtml = (settings.contact_email && settings.contact_email.trim() !== '')
+      ? `<li><a href="mailto:${escapeHtml(settings.contact_email)}">${escapeHtml(settings.contact_email)}</a></li>`
+      : '';
+
+    const finalHtml = linksHtml + emailHtml;
+    if (finalHtml) {
+      socialsContainer.innerHTML = finalHtml;
     }
   }
-}
-
-// Захист від XSS при вставці текстових полів
-function escapeHtml(str) {
-  if (!str) return '';
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
 }
