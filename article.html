@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Стаття — Brandy</title>
+  <link rel="icon" type="image/svg+xml" href="./logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/style.css">
+  <style>
+    /* Reading Progress Bar */
+    .reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background-color: var(--ink-color);
+      z-index: 200;
+      transition: width 0.1s linear;
+    }
+
+    /* Article Header */
+    .article-header {
+      padding: 56px 0 36px;
+      text-align: center;
+    }
+
+    .article-header .meta-badges {
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .article-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.1rem, 5vw, 3.3rem);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      max-width: 860px;
+      margin: 0 auto 24px;
+    }
+
+    .article-lead {
+      font-size: clamp(1.08rem, 2.2vw, 1.24rem);
+      line-height: 1.6;
+      color: var(--ink-muted);
+      max-width: 700px;
+      margin: 0 auto 28px;
+    }
+
+    .author-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 18px;
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-subtle);
+      border-radius: 100px;
+      font-size: 0.85rem;
+    }
+
+    .author-bar strong {
+      font-weight: 600;
+    }
+
+    /* Special Project Dark Header Variant */
+    body.is-special-page .article-hero-special {
+      background-color: var(--ink-color);
+      color: var(--bg-color);
+      padding: 64px 0 56px;
+      margin-bottom: 48px;
+    }
+
+    body.is-special-page .article-lead {
+      color: rgba(228, 226, 221, 0.78);
+    }
+
+    body.is-special-page .badge-cat {
+      border-color: rgba(228, 226, 221, 0.35);
+      color: var(--bg-color);
+    }
+
+    body.is-special-page .author-bar {
+      background-color: rgba(228, 226, 221, 0.1);
+      border-color: rgba(228, 226, 221, 0.2);
+      color: var(--bg-color);
+    }
+
+    /* Cover Image */
+    .article-cover-figure {
+      max-width: 960px;
+      margin: 0 auto 48px;
+      padding: 0 24px;
+    }
+
+    .article-cover-figure img {
+      width: 100%;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .article-cover-caption {
+      font-size: 0.82rem;
+      color: var(--ink-subtle);
+      margin-top: 10px;
+      text-align: right;
+    }
+
+    /* Editorial Typography (Article Body) */
+    .article-body {
+      padding-bottom: 64px;
+      font-size: 1.07rem;
+      line-height: 1.78;
+      color: rgba(27, 27, 27, 0.9);
+    }
+
+    .article-body p {
+      margin-bottom: 24px;
+    }
+
+    .article-body h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.55rem, 3vw, 2rem);
+      font-weight: 600;
+      line-height: 1.24;
+      margin: 48px 0 18px;
+      color: var(--ink-color);
+    }
+
+    .article-body h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 34px 0 14px;
+      color: var(--ink-color);
+    }
+
+    .article-body a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 500;
+    }
+
+    .article-body ul,
+    .article-body ol {
+      margin: 0 0 26px 24px;
+    }
+
+    .article-body li {
+      margin-bottom: 10px;
+      padding-left: 6px;
+    }
+
+    .article-body blockquote {
+      margin: 36px 0;
+      padding: 8px 0 8px 26px;
+      border-left: 3px solid var(--ink-color);
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.22rem, 2.5vw, 1.45rem);
+      line-height: 1.48;
+      color: var(--ink-color);
+    }
+
+    .article-callout {
+      margin: 36px 0;
+      padding: 26px 30px;
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .article-callout strong {
+      display: block;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.22rem;
+      margin-bottom: 8px;
+      color: var(--ink-color);
+    }
+
+    .article-inline-figure {
+      margin: 36px 0;
+    }
+
+    .article-inline-figure img {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      width: 100%;
+    }
+
+    .article-inline-figure figcaption {
+      font-size: 0.82rem;
+      color: var(--ink-subtle);
+      margin-top: 8px;
+    }
+
+    /* Share & Related */
+    .share-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 24px 0;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 64px;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 100px;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--ink-color);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--ink-color);
+      color: var(--bg-color);
+    }
+
+    .related-section {
+      padding-bottom: 88px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="reading-progress" id="reading-progress"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="header-brand">
+        <img src="./logo.svg" alt="Brandy" class="header-logo">
+        <span class="header-tagline" id="header-tagline">Студентське медіа про маркетинг та рекламу</span>
+      </a>
+
+      <nav class="nav-categories">
+        <a href="./index.html" class="nav-pill">← Усі матеріали</a>
+        <a href="./manifesto.html" class="nav-pill">Маніфест</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="article-root">
+    <div class="container-narrow" style="padding-top: 64px;">
+      <div class="state-box">
+        <p>Завантажуємо матеріал...</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-row">
+            <img src="./logo.svg" alt="Brandy" class="footer-logo-inverted">
+            <span class="footer-name">Brandy</span>
+          </div>
+          <p class="footer-desc" id="footer-desc">
+            Ми пишемо про маркетинг так, як його роблять: серйозно, точно і з цікавістю.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Видання</div>
+          <ul class="footer-links">
+            <li><a href="./index.html">Головна сторінка</a></li>
+            <li><a href="./manifesto.html">Маніфест редакції</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Стежити та писати</div>
+          <ul class="footer-links" id="footer-socials"></ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Brandy. Усі права захищено.</span>
+        <span>Працюємо за стандартами журналістської етики</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./assets/app.js"></script>
+  <script>
+    // Прогрес-бар читання
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById('reading-progress').style.width = `${Math.min(100, progress)}%`;
+    });
+
+    async function loadArticle() {
+      await initFooterAndSettings();
+
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get('slug');
+      const root = document.getElementById('article-root');
+
+      if (!slug) {
+        root.innerHTML = `
+          <div class="container-narrow" style="padding: 64px 24px;">
+            <div class="state-box">
+              <h3>Матеріал не знайдено</h3>
+              <p style="margin-bottom:20px;">Посилання неповне або статтю було переміщено.</p>
+              <a href="./index.html" class="btn-outline">Повернутися на головну</a>
+            </div>
+          </div>`;
+        return;
+      }
+
+      const { data: article, error } = await db
+        .from('articles')
+        .select('*, categories(id, name, slug)')
+        .eq('slug', slug)
+        .eq('status', 'published')
+        .single();
+
+      if (error || !article) {
+        root.innerHTML = `
+          <div class="container-narrow" style="padding: 64px 24px;">
+            <div class="state-box">
+              <h3>Матеріал не знайдено</h3>
+              <p style="margin-bottom:20px;">Можливо, стаття ще в чернетках або видалена.</p>
+              <a href="./index.html" class="btn-outline">На головну</a>
+            </div>
+          </div>`;
+        return;
+      }
+
+      // SEO заголовки
+      document.title = `${article.title} — Brandy`;
+      if (article.meta_description) {
+        let metaDesc = document.querySelector('meta[name="description"]');
+        if (!metaDesc) {
+          metaDesc = document.createElement('meta');
+          metaDesc.name = 'description';
+          document.head.appendChild(metaDesc);
+        }
+        metaDesc.content = article.meta_description;
+      }
+
+      const isSpecial = article.article_type === 'special';
+      if (isSpecial) {
+        document.body.classList.add('is-special-page');
+      }
+
+      const catName = article.categories ? article.categories.name : 'Публікація';
+
+      root.innerHTML = `
+        <article>
+          <div class="${isSpecial ? 'article-hero-special' : ''}">
+            <header class="container article-header">
+              <div class="meta-badges">
+                ${isSpecial ? '<span class="badge-special">Спецпроєкт</span>' : ''}
+                <span class="badge-cat">${escapeHtml(catName)}</span>
+                <span class="meta-info">${formatDateUA(article.published_at)} • ${article.reading_time || 3} хв читання</span>
+              </div>
+
+              <h1 class="article-title">${escapeHtml(article.title)}</h1>
+
+              ${article.lead ? `<p class="article-lead">${escapeHtml(article.lead)}</p>` : ''}
+
+              <div class="author-bar">
+                <span>Автор: <strong>${escapeHtml(article.author_name)}</strong>${article.author_role ? `, ${escapeHtml(article.author_role)}` : ''}</span>
+              </div>
+            </header>
+          </div>
+
+          ${article.cover_url ? `
+            <figure class="article-cover-figure">
+              <img src="${escapeHtml(article.cover_url)}" alt="${escapeHtml(article.title)}">
+              ${article.cover_caption ? `<figcaption class="article-cover-caption">${escapeHtml(article.cover_caption)}</figcaption>` : ''}
+            </figure>
+          ` : ''}
+
+          <div class="container-narrow">
+            <div class="article-body">
+              ${article.content_html || '<p>Текст матеріалу порожній.</p>'}
+            </div>
+
+            <div class="share-bar">
+              <span class="meta-info">Опубліковано в Brandy • ${formatDateUA(article.published_at)}</span>
+              <div style="display:flex; gap:10px;">
+                <button class="btn-outline" id="copy-link-btn">Скопіювати посилання</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <section class="related-section" id="related-section" style="display:none;">
+          <div class="container">
+            <div class="section-header">
+              <h2 class="section-title">Читайте також</h2>
+            </div>
+            <div class="articles-grid" id="related-grid"></div>
+          </div>
+        </section>
+      `;
+
+      // Копіювання посилання
+      const copyBtn = document.getElementById('copy-link-btn');
+      copyBtn.addEventListener('click', async () => {
+        await navigator.clipboard.writeText(window.location.href);
+        copyBtn.textContent = 'Посилання скопійовано ✓';
+        setTimeout(() => { copyBtn.textContent = 'Скопіювати посилання'; }, 2500);
+      });
+
+      // Завантаження схожих статей
+      const { data: related } = await db
+        .from('articles')
+        .select('*, categories(name, slug)')
+        .eq('status', 'published')
+        .neq('id', article.id)
+        .order('published_at', { ascending: false })
+        .limit(2);
+
+      if (related && related.length > 0) {
+        document.getElementById('related-section').style.display = 'block';
+        document.getElementById('related-grid').innerHTML = related.map(rel => `
+          <a href="./article.html?slug=${encodeURIComponent(rel.slug)}" class="article-card">
+            ${rel.cover_url ? `
+              <div class="card-cover">
+                <img src="${escapeHtml(rel.cover_url)}" alt="${escapeHtml(rel.title)}" loading="lazy">
+              </div>
+            ` : ''}
+            <div class="meta-badges">
+              <span class="badge-cat">${escapeHtml(rel.categories ? rel.categories.name : 'Стаття')}</span>
+            </div>
+            <h3 class="card-title">${escapeHtml(rel.title)}</h3>
+            <p class="card-lead">${escapeHtml(rel.lead || '')}</p>
+          </a>
+        `).join('');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', loadArticle);
+  </script>
+</body>
+</html>
