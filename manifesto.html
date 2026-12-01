@@ -15,7 +15,6 @@
       margin: 0 auto;
       padding: 64px 28px 88px;
     }
-
     .hero {
       display: flex;
       flex-direction: column;
@@ -23,13 +22,7 @@
       text-align: center;
       margin-bottom: 64px;
     }
-
-    .brand-logo {
-      width: 112px;
-      height: auto;
-      margin-bottom: 32px;
-    }
-
+    .brand-logo { width: 112px; height: auto; margin-bottom: 32px; }
     .manifesto-title {
       font-family: 'Playfair Display', Georgia, serif;
       font-size: clamp(2.6rem, 6vw, 3.8rem);
@@ -38,12 +31,7 @@
       letter-spacing: -0.02em;
       margin-bottom: 24px;
     }
-
-    .manifesto-title em {
-      font-style: italic;
-      font-weight: 500;
-    }
-
+    .manifesto-title em { font-style: italic; font-weight: 500; }
     .lead-quote {
       font-family: 'Playfair Display', Georgia, serif;
       font-size: clamp(1.25rem, 2.8vw, 1.55rem);
@@ -52,7 +40,6 @@
       max-width: 600px;
       margin: 0 auto 36px;
     }
-
     .intro-card {
       width: 100%;
       max-width: 720px;
@@ -66,24 +53,14 @@
       line-height: 1.72;
       color: var(--ink-muted);
     }
-
-    .intro-card strong {
-      color: var(--ink-color);
-      font-weight: 600;
-    }
-
+    .intro-card strong { color: var(--ink-color); font-weight: 600; }
     .principles-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       column-gap: 52px;
       row-gap: 44px;
     }
-
-    .principle-item.full-width {
-      grid-column: 1 / -1;
-      padding-top: 12px;
-    }
-
+    .principle-item.full-width { grid-column: 1 / -1; padding-top: 12px; }
     .principle-num {
       font-family: 'Playfair Display', Georgia, serif;
       font-style: italic;
@@ -92,7 +69,6 @@
       margin-bottom: 8px;
       display: block;
     }
-
     .principle-item h2 {
       font-family: 'Playfair Display', Georgia, serif;
       font-size: clamp(1.35rem, 2.5vw, 1.62rem);
@@ -100,7 +76,6 @@
       line-height: 1.24;
       margin-bottom: 14px;
     }
-
     .principle-item p {
       font-size: 0.97rem;
       line-height: 1.68;
@@ -108,15 +83,9 @@
       text-align: justify;
       hyphens: auto;
     }
-
     @media (max-width: 720px) {
-      .principles-grid {
-        grid-template-columns: 1fr;
-      }
-      .intro-card {
-        text-align: left;
-        padding: 22px;
-      }
+      .principles-grid { grid-template-columns: 1fr; }
+      .intro-card { text-align: left; padding: 22px; }
     }
   </style>
 </head>
@@ -126,12 +95,11 @@
     <div class="container header-inner">
       <a href="./index.html" class="header-brand">
         <img src="./logo.svg" alt="Brandy" class="header-logo">
-        <span class="header-tagline" id="header-tagline">Студентське медіа про маркетинг та рекламу</span>
+        <span class="header-tagline" id="header-tagline">Студентське медіа про український маркетинг, рекламу та комунікації</span>
       </a>
 
       <nav class="nav-categories">
-        <a href="./index.html" class="nav-pill">← Читати статті</a>
-        <span class="nav-pill active">Маніфест</span>
+        <a href="./index.html" class="nav-pill">← До матеріалів</a>
       </nav>
     </div>
   </header>
@@ -145,7 +113,7 @@
       </p>
       <div class="intro-card">
         <p>
-          <strong>Brandy</strong> — студентське медіа про український маркетинг, рекламу та комунікації. Ми студенти, але працюємо за професійними стандартами.
+          <strong>Brandy</strong> — студентське медіа про український маркетинг, рекламу та комунікації. Ми студенти, але працюємо за професійними стандартами. Вік авторів не виправдовує слабкий текст, а відсутність досвіду не виправдовує відсутність перевірених фактів.
         </p>
       </div>
     </header>
@@ -195,38 +163,7 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <div class="footer-brand-row">
-            <img src="./logo.svg" alt="Brandy" class="footer-logo-inverted">
-            <span class="footer-name">Brandy</span>
-          </div>
-          <p class="footer-desc" id="footer-desc">
-            Ми пишемо про маркетинг так, як його роблять: серйозно, точно і з цікавістю.
-          </p>
-        </div>
-
-        <div>
-          <div class="footer-col-title">Видання</div>
-          <ul class="footer-links">
-            <li><a href="./index.html">Головна сторінка</a></li>
-            <li><a href="./manifesto.html">Маніфест редакції</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <div class="footer-col-title">Стежити та писати</div>
-          <ul class="footer-links" id="footer-socials"></ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>© 2026 Brandy. Усі права захищено.</span>
-      </div>
-    </div>
-  </footer>
+  <div id="site-footer-mount"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./assets/app.js"></script>
