@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Маніфест Brandy — студентське медіа про маркетинг</title>
+  <link rel="icon" type="image/svg+xml" href="./logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/style.css">
+  <style>
+    .manifesto-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 64px 28px 88px;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .brand-logo {
+      width: 112px;
+      height: auto;
+      margin-bottom: 32px;
+    }
+
+    .manifesto-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.6rem, 6vw, 3.8rem);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+
+    .manifesto-title em {
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .lead-quote {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.25rem, 2.8vw, 1.55rem);
+      line-height: 1.45;
+      font-weight: 500;
+      max-width: 600px;
+      margin: 0 auto 36px;
+    }
+
+    .intro-card {
+      width: 100%;
+      max-width: 720px;
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 28px 34px;
+      text-align: justify;
+      hyphens: auto;
+      font-size: 1.03rem;
+      line-height: 1.72;
+      color: var(--ink-muted);
+    }
+
+    .intro-card strong {
+      color: var(--ink-color);
+      font-weight: 600;
+    }
+
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: 52px;
+      row-gap: 44px;
+    }
+
+    .principle-item.full-width {
+      grid-column: 1 / -1;
+      padding-top: 12px;
+    }
+
+    .principle-num {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .principle-item h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.35rem, 2.5vw, 1.62rem);
+      font-weight: 600;
+      line-height: 1.24;
+      margin-bottom: 14px;
+    }
+
+    .principle-item p {
+      font-size: 0.97rem;
+      line-height: 1.68;
+      color: var(--ink-muted);
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    @media (max-width: 720px) {
+      .principles-grid {
+        grid-template-columns: 1fr;
+      }
+      .intro-card {
+        text-align: left;
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="header-brand">
+        <img src="./logo.svg" alt="Brandy" class="header-logo">
+        <span class="header-tagline" id="header-tagline">Студентське медіа про маркетинг та рекламу</span>
+      </a>
+
+      <nav class="nav-categories">
+        <a href="./index.html" class="nav-pill">← Читати статті</a>
+        <span class="nav-pill active">Маніфест</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="manifesto-wrap">
+    <header class="hero">
+      <img src="./logo.svg" alt="Логотип Brandy" class="brand-logo">
+      <h1 class="manifesto-title">Маніфест <em>Brandy</em></h1>
+      <p class="lead-quote">
+        Ми пишемо про маркетинг так, як його роблять: серйозно, точно і з цікавістю.
+      </p>
+      <div class="intro-card">
+        <p>
+          <strong>Brandy</strong> — студентське медіа про український маркетинг, рекламу та комунікації. Ми студенти, але працюємо за професійними стандартами.
+        </p>
+      </div>
+    </header>
+
+    <section class="principles-grid">
+      <article class="principle-item">
+        <span class="principle-num">01.</span>
+        <h2>Ми дивимося на ринок поглядом нового покоління.</h2>
+        <p>Ми знаємо, як працюють нові інструменти, бо користуємося ними щодня. Ми бачимо, що змінюється в медіа, соцмережах, дизайні та споживчій поведінці, ще до того, як це стане трендом у звітах. Цей погляд ми вважаємо головною перевагою.</p>
+      </article>
+
+      <article class="principle-item">
+        <span class="principle-num">02.</span>
+        <h2>Ми пишемо про ідеї, а не про гучні імена.</h2>
+        <p>Хороша ідея не залежить від бюджету, агенції чи прізвища автора. Ми шукаємо сильні концепції, чесні інсайти й нестандартні рішення, де б вони не народилися: у столичному університеті, коледжі чи шкільному гуртку.</p>
+      </article>
+
+      <article class="principle-item">
+        <span class="principle-num">03.</span>
+        <h2>Ми поважаємо факти.</h2>
+        <p>Кожну цифру перевіряємо, кожне джерело називаємо, кожну помилку визнаємо й виправляємо. Ми відрізняємо новину від реклами, а аналіз від думки. Матеріал не потрапляє до видання тільки тому, що про це просять.</p>
+      </article>
+
+      <article class="principle-item">
+        <span class="principle-num">04.</span>
+        <h2>Ми не продаємо і не прикрашаємо.</h2>
+        <p>Brandy не рекламує конкурси, бренди й університети. Ми описуємо події та роботи такими, якими вони є, з контекстом, критичним поглядом і розумінням, чому це важливо для індустрії.</p>
+      </article>
+
+      <article class="principle-item">
+        <span class="principle-num">05.</span>
+        <h2>Ми показуємо, як це зроблено.</h2>
+        <p>Результат без процесу нічого не пояснює. Тому ми розбираємо кейси: яка була проблема, який інсайт знайшли, чому рішення спрацювало, а де могло бути краще. Читач має виходити з тексту з новою навичкою, а не лише з враженням.</p>
+      </article>
+
+      <article class="principle-item">
+        <span class="principle-num">06.</span>
+        <h2>Ми говоримо українською і про Україну.</h2>
+        <p>Український маркетинг працює в умовах війни, змін і невизначеності. Це не привід знижувати планку, а причина робити ще точніше й сміливіше. Ми пишемо про ринок, який формується просто зараз, і хочемо бути частиною його історії.</p>
+      </article>
+
+      <article class="principle-item full-width">
+        <span class="principle-num">07.</span>
+        <h2>Ми відкриті.</h2>
+        <p>Brandy — майданчик для всіх, хто створює й думає про комунікації: студентів, викладачів, практиків. Ми відкриті до нових авторів, дискусій і критики на свою адресу.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-row">
+            <img src="./logo.svg" alt="Brandy" class="footer-logo-inverted">
+            <span class="footer-name">Brandy</span>
+          </div>
+          <p class="footer-desc" id="footer-desc">
+            Ми пишемо про маркетинг так, як його роблять: серйозно, точно і з цікавістю.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Видання</div>
+          <ul class="footer-links">
+            <li><a href="./index.html">Головна сторінка</a></li>
+            <li><a href="./manifesto.html">Маніфест редакції</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Стежити та писати</div>
+          <ul class="footer-links" id="footer-socials"></ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Brandy. Усі права захищено.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', initFooterAndSettings);
+  </script>
+</body>
+</html>
