@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Редакція Brandy — Панель керування</title>
+  <link rel="icon" type="image/svg+xml" href="./logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/style.css">
+  <style>
+    /* Auth Screen */
+    .auth-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 40px 32px;
+      text-align: center;
+    }
+
+    .auth-card img {
+      width: 64px;
+      margin: 0 auto 20px;
+    }
+
+    .auth-card h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.85rem;
+      margin-bottom: 8px;
+    }
+
+    .auth-card p {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin-bottom: 28px;
+    }
+
+    /* Form Controls */
+    .field-group {
+      text-align: left;
+      margin-bottom: 18px;
+    }
+
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--ink-color);
+    }
+
+    .field-hint {
+      font-weight: 400;
+      color: var(--ink-subtle);
+    }
+
+    .input,
+    .select,
+    .textarea {
+      width: 100%;
+      padding: 11px 14px;
+      background-color: var(--bg-color);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--ink-color);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input:focus,
+    .select:focus,
+    .textarea:focus {
+      border-color: var(--ink-color);
+      box-shadow: 0 0 0 3px rgba(27, 27, 27, 0.08);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      background-color: var(--ink-color);
+      color: var(--bg-color);
+      border: 1px solid var(--ink-color);
+      border-radius: 100px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background-color: var(--surface-color);
+      color: var(--ink-color);
+      border: 1px solid var(--border-strong);
+      border-radius: 100px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-hover);
+    }
+
+    .btn-danger {
+      color: var(--accent-danger);
+      border-color: rgba(184, 51, 42, 0.35);
+    }
+
+    .btn-danger:hover {
+      background-color: var(--accent-danger);
+      color: #fff;
+    }
+
+    /* Admin Layout */
+    .admin-shell {
+      display: none;
+      min-height: 100vh;
+      flex-direction: column;
+    }
+
+    .admin-topbar {
+      background-color: var(--ink-color);
+      color: var(--bg-color);
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .admin-tab {
+      padding: 7px 16px;
+      border-radius: 100px;
+      border: 1px solid rgba(228, 226, 221, 0.25);
+      background: transparent;
+      color: rgba(228, 226, 221, 0.8);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .admin-tab.active,
+    .admin-tab:hover {
+      background-color: var(--bg-color);
+      color: var(--ink-color);
+    }
+
+    .admin-workspace {
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 36px 28px 88px;
+    }
+
+    .tab-pane {
+      display: none;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    /* Articles List Table */
+    .admin-list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 20px 24px;
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+
+    .status-published { background-color: var(--accent-success); }
+    .status-draft { background-color: #C78A28; }
+
+    /* Editorial Block Editor */
+    .editor-grid {
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .editor-sheet {
+      background-color: #EAE8E3;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+    }
+
+    .editor-title-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--ink-color);
+      margin-bottom: 16px;
+      outline: none;
+      resize: none;
+    }
+
+    .editor-lead-input {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid var(--border-subtle);
+      background: transparent;
+      font-family: inherit;
+      font-size: 1.08rem;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      outline: none;
+      resize: none;
+    }
+
+    /* Journalist Toolbar */
+    .editor-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px;
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
+      position: sticky;
+      top: 68px;
+      z-index: 40;
+    }
+
+    .tool-btn {
+      padding: 6px 12px;
+      background-color: var(--bg-color);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-color);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tool-btn:hover {
+      background-color: var(--ink-color);
+      color: var(--bg-color);
+    }
+
+    /* Individual Content Blocks */
+    .blocks-container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .content-block {
+      position: relative;
+      background-color: var(--bg-color);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+
+    .block-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-subtle);
+    }
+
+    .block-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .block-mini-btn {
+      border: none;
+      background: var(--surface-color);
+      color: var(--ink-color);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .block-mini-btn:hover {
+      background: var(--ink-color);
+      color: var(--bg-color);
+    }
+
+    .block-editable {
+      width: 100%;
+      min-height: 44px;
+      outline: none;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .block-editable[data-type="h2"] {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .block-editable[data-type="quote"] {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      border-left: 3px solid var(--ink-color);
+      padding-left: 14px;
+    }
+
+    .block-editable[data-type="callout"] {
+      background-color: var(--surface-color);
+      padding: 12px 14px;
+      border-radius: 8px;
+    }
+
+    /* Sidebar Panel */
+    .editor-sidebar {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      background-color: var(--ink-color);
+      color: var(--bg-color);
+      padding: 12px 20px;
+      border-radius: 100px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      z-index: 999;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 920px) {
+      .editor-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Login Screen -->
+  <section class="auth-screen" id="auth-screen">
+    <div class="auth-card">
+      <img src="./logo.svg" alt="Brandy">
+      <h1>Редакція Brandy</h1>
+      <p>Вхід до системи публікацій та керування виданням</p>
+
+      <form id="login-form">
+        <div class="field-group">
+          <label class="field-label" for="login-email">Email редактора</label>
+          <input type="email" id="login-email" class="input" required placeholder="editor@brandy.media">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="login-password">Пароль</label>
+          <input type="password" id="login-password" class="input" required placeholder="••••••••">
+        </div>
+        <p id="login-error" style="color: var(--accent-danger); font-size: 0.85rem; margin-bottom: 14px; display: none;"></p>
+        <button type="submit" class="btn-primary" style="width: 100%;">Увійти в кабінет</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 2. Admin Workspace -->
+  <div class="admin-shell" id="admin-shell">
+    <header class="admin-topbar">
+      <div style="display:flex; align-items:center; gap:14px;">
+        <img src="./logo.svg" alt="Brandy" style="height:30px; filter:invert(1);">
+        <strong style="font-family:'Playfair Display', serif; font-size:1.2rem;">Brandy CMS</strong>
+      </div>
+
+      <nav class="admin-tabs">
+        <button class="admin-tab active" data-tab="tab-articles">Статті та проєкти</button>
+        <button class="admin-tab" data-tab="tab-editor" id="nav-editor-btn">+ Новий матеріал</button>
+        <button class="admin-tab" data-tab="tab-categories">Рубрики</button>
+        <button class="admin-tab" data-tab="tab-settings">Підвал і соцмережі</button>
+      </nav>
+
+      <div style="display:flex; gap:10px; align-items:center;">
+        <a href="./index.html" target="_blank" class="admin-tab">На сайт ↗</a>
+        <button class="admin-tab" id="logout-btn">Вийти</button>
+      </div>
+    </header>
+
+    <main class="admin-workspace">
+      <!-- TAB 1: Articles List -->
+      <section class="tab-pane active" id="tab-articles">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:28px; flex-wrap:wrap; gap:12px;">
+          <h2 style="font-family:'Playfair Display', serif; font-size:2rem;">Матеріали видання</h2>
+          <button class="btn-primary" id="create-new-btn">+ Написати статтю</button>
+        </div>
+        <div id="admin-articles-list">Завантаження...</div>
+      </section>
+
+      <!-- TAB 2: Block Editor -->
+      <section class="tab-pane" id="tab-editor">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; flex-wrap:wrap; gap:12px;">
+          <h2 style="font-family:'Playfair Display', serif; font-size:1.85rem;" id="editor-mode-title">Новий матеріал</h2>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn-secondary" id="typograf-btn" title="Виправити лапки, тире та пробіли">✨ Типограф</button>
+            <button type="button" class="btn-secondary" id="save-draft-btn">Зберегти чернетку</button>
+            <button type="button" class="btn-primary" id="publish-btn">Опублікувати на сайт</button>
+          </div>
+        </div>
+
+        <div class="editor-grid">
+          <!-- Left: Paper Sheet -->
+          <div class="editor-sheet">
+            <textarea id="art-title" class="editor-title-input" rows="2" placeholder="Заголовок статті (Playfair Display)..."></textarea>
+            <textarea id="art-lead" class="editor-lead-input" rows="2" placeholder="Лід-абзац: головна теза матеріалу в 2–3 реченнях..."></textarea>
+
+            <!-- Journalist Toolbar -->
+            <div class="editor-toolbar">
+              <button type="button" class="tool-btn" onclick="addBlock('p')">+ Абзац</button>
+              <button type="button" class="tool-btn" onclick="addBlock('h2')">+ Підзаголовок</button>
+              <button type="button" class="tool-btn" onclick="addBlock('quote')">+ Цитата</button>
+              <button type="button" class="tool-btn" onclick="addBlock('callout')">+ Плашка / Врізка</button>
+              <button type="button" class="tool-btn" onclick="addBlock('list')">+ Список</button>
+              <button type="button" class="tool-btn" onclick="addBlock('image')">+ Ілюстрація</button>
+              <button type="button" class="tool-btn" id="paste-clean-btn" style="margin-left:auto;">📋 Вставити текст із Google Docs</button>
+            </div>
+
+            <div class="blocks-container" id="blocks-container"></div>
+          </div>
+
+          <!-- Right: Meta & Cover Settings -->
+          <aside class="editor-sidebar">
+            <input type="hidden" id="art-id">
+
+            <div class="field-group" style="margin-bottom:0;">
+              <label class="field-label">Рубрика</label>
+              <select id="art-category" class="select"></select>
+            </div>
+
+            <div class="field-group" style="margin-bottom:0;">
+              <label class="field-label">Формат подачі</label>
+              <select id="art-type" class="select">
+                <option value="standard">Стандартна стаття</option>
+                <option value="special">Спецпроєкт (широка подача)</option>
+              </select>
+            </div>
+
+            <div class="field-group" style="margin-bottom:0;">
+              <label style="display:flex; align-items:center; gap:8px; font-size:0.88rem; cursor:pointer;">
+                <input type="checkbox" id="art-featured"> Закріпити як головний матеріал на першій сторінці
+              </label>
+            </div>
+
+            <div class="field-group" style="margin-bottom:0;">
+              <label class="field-label">Обкладинка статті</label>
+              <input type="file" id="cover-file-input" accept="image/*" style="font-size:0.82rem; margin-bottom:8px;">
+              <input type="text" id="art-cover-url" class="input" placeholder="Або вставте URL зображення">
+              <img id="cover-preview" src="" alt="" style="margin-top:10px; border-radius:8px; display:none; max-height:150px; object-fit:cover;">
+            </div>
+
+            <div class="field-group" style="margin-bottom:0;">
+              <label class="field-label">Підпис / джерело обкладинки</label>
+              <input type="text" id="art-cover-caption" class="input" placeholder="Колаж: Brandy / Джерело: Instagram">
+            </div>
+
+            <div class="field-group" style="margin-bottom:0;">
+              <label class="field-label">Автор матеріалу</label>
+              <input type="text" id="art-author" class="input" value="Яна Огойко">
+            </div>
+
+            <div class="field-group" style="margin-bottom:0;">
+              <label class="field-label">Посада / підпис автора</label>
+              <input type="text" id="art-author-role" class="input" value="Редакторка Brandy">
+            </div>
+
+            <div class="field-group" style="margin-bottom:0;">
+              <label class="field-label">URL-адреса (slug)</label>
+              <input type="text" id="art-slug" class="input" placeholder="milk-bar-case-28-11">
+            </div>
+
+            <div class="field-group" style="margin-bottom:0;">
+              <label class="field-label">
+                <span>SEO Meta-опис</span>
+                <span class="field-hint" id="meta-counter">0 / 160</span>
+              </label>
+              <textarea id="art-meta" class="textarea" rows="3" placeholder="Короткий опис для Google та CASES Media (145–160 символів)"></textarea>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB 3: Categories -->
+      <section class="tab-pane" id="tab-categories">
+        <h2 style="font-family:'Playfair Display', serif; font-size:2rem; margin-bottom:24px;">Рубрики видання</h2>
+
+        <form id="category-form" style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:32px; background:var(--surface-color); padding:20px; border-radius:var(--radius-md);">
+          <input type="text" id="cat-name" class="input" style="max-width:260px;" placeholder="Назва рубрики (напр. Тренди)" required>
+          <input type="text" id="cat-slug" class="input" style="max-width:220px;" placeholder="Slug англійською (trends)" required>
+          <input type="number" id="cat-order" class="input" style="max-width:110px;" value="5" placeholder="Порядок">
+          <button type="submit" class="btn-primary">Додати рубрику</button>
+        </form>
+
+        <div id="admin-categories-list"></div>
+      </section>
+
+      <!-- TAB 4: Footer & Socials -->
+      <section class="tab-pane" id="tab-settings">
+        <h2 style="font-family:'Playfair Display', serif; font-size:2rem; margin-bottom:8px;">Іміджевий підвал і соцмережі</h2>
+        <p style="color:var(--ink-muted); margin-bottom:28px;">Порожні поля соцмереж автоматично приховуються на сайті. Щойно ви додасте посилання — воно з'явиться у підвалі.</p>
+
+        <form id="settings-form" style="max-width:680px; background:var(--surface-color); padding:32px; border-radius:var(--radius-lg); border:1px solid var(--border-subtle);">
+          <div class="field-group">
+            <label class="field-label">Слоган у шапці сайту</label>
+            <input type="text" id="set-tagline" class="input">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Іміджевий текст у підвалі</label>
+            <textarea id="set-footer-desc" class="textarea" rows="3"></textarea>
+          </div>
+
+          <hr style="border:none; border-top:1px solid var(--border-subtle); margin:24px 0;">
+
+          <div class="field-group">
+            <label class="field-label">CASES Media</label>
+            <input type="url" id="set-cases" class="input" placeholder="https://cases.media/brandy">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Telegram</label>
+            <input type="url" id="set-telegram" class="input" placeholder="https://t.me/...">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Instagram</label>
+            <input type="url" id="set-instagram" class="input" placeholder="https://instagram.com/...">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Threads</label>
+            <input type="url" id="set-threads" class="input" placeholder="https://threads.net/@...">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">TikTok</label>
+            <input type="url" id="set-tiktok" class="input" placeholder="https://tiktok.com/@...">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">YouTube</label>
+            <input type="url" id="set-youtube" class="input" placeholder="https://youtube.com/@...">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Email редакції</label>
+            <input type="email" id="set-email" class="input" placeholder="hello@brandy.media">
+          </div>
+
+          <button type="submit" class="btn-primary">Зберегти налаштування</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./assets/app.js"></script>
+  <script>
+    let blocks = [];
+    let categoriesCache = [];
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    // Авторизація
+    async function checkSession() {
+      const { data: { session } } = await db.auth.getSession();
+      if (session) {
+        document.getElementById('auth-screen').style.display = 'none';
+        document.getElementById('admin-shell').style.display = 'flex';
+        initAdminData();
+      } else {
+        document.getElementById('auth-screen').style.display = 'flex';
+        document.getElementById('admin-shell').style.display = 'none';
+      }
+    }
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+      const errEl = document.getElementById('login-error');
+
+      const { error } = await db.auth.signInWithPassword({ email, password });
+      if (error) {
+        errEl.textContent = 'Невірний email або пароль';
+        errEl.style.display = 'block';
+      } else {
+        errEl.style.display = 'none';
+        checkSession();
+      }
+    });
+
+    document.getElementById('logout-btn').addEventListener('click', async () => {
+      await db.auth.signOut();
+      checkSession();
+    });
+
+    // Перемикання вкладок
+    function switchTab(tabId) {
+      document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      const btn = document.querySelector(`.admin-tab[data-tab="${tabId}"]`);
+      if (btn) btn.classList.add('active');
+      document.getElementById(tabId).classList.add('active');
+    }
+
+    document.querySelectorAll('.admin-tab[data-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.tab === 'tab-editor' && !document.getElementById('art-id').value) {
+          resetEditor();
+        }
+        switchTab(btn.dataset.tab);
+      });
+    });
+
+    async function initAdminData() {
+      await loadAdminCategories();
+      await loadAdminArticles();
+      await loadAdminSettings();
+    }
+
+    // --- РУБРИКИ ---
+    async function loadAdminCategories() {
+      const { data } = await db.from('categories').select('*').order('sort_order', { ascending: true });
+      categoriesCache = data || [];
+
+      const select = document.getElementById('art-category');
+      select.innerHTML = categoriesCache.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
+
+      const list = document.getElementById('admin-categories-list');
+      list.innerHTML = categoriesCache.map(c => `
+        <div class="admin-list-item">
+          <div>
+            <strong>${escapeHtml(c.name)}</strong>
+            <span style="color:var(--ink-subtle); font-size:0.85rem; margin-left:10px;">/${escapeHtml(c.slug)} • порядок: ${c.sort_order}</span>
+          </div>
+          <button class="btn-secondary btn-danger" onclick="deleteCategory('${c.id}')">Видалити</button>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('category-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('cat-name').value.trim();
+      const slug = document.getElementById('cat-slug').value.trim().toLowerCase();
+      const sort_order = parseInt(document.getElementById('cat-order').value, 10) || 0;
+
+      const { error } = await db.from('categories').insert([{ name, slug, sort_order }]);
+      if (error) {
+        showToast('Помилка: можливо, такий slug вже існує');
+      } else {
+        e.target.reset();
+        showToast('Рубрику додано');
+        loadAdminCategories();
+      }
+    });
+
+    async function deleteCategory(id) {
+      if (!confirm('Видалити цю рубрику? Статті залишаться без рубрики.')) return;
+      await db.from('categories').delete().eq('id', id);
+      showToast('Рубрику видалено');
+      loadAdminCategories();
+    }
+
+    // --- СПИСОК СТАТЕЙ ---
+    async function loadAdminArticles() {
+      const { data: articles } = await db
+        .from('articles')
+        .select('*, categories(name)')
+        .order('created_at', { ascending: false });
+
+      const container = document.getElementById('admin-articles-list');
+      if (!articles || articles.length === 0) {
+        container.innerHTML = '<div class="state-box"><p>Поки немає жодного матеріалу. Натисніть «+ Написати статтю».</p></div>';
+        return;
+      }
+
+      container.innerHTML = articles.map(a => `
+        <div class="admin-list-item">
+          <div>
+            <div style="font-size:0.8rem; color:var(--ink-subtle); margin-bottom:4px;">
+              <span class="status-dot ${a.status === 'published' ? 'status-published' : 'status-draft'}"></span>
+              ${a.status === 'published' ? 'Опубліковано' : 'Чернетка'} •
+              ${escapeHtml(a.categories ? a.categories.name : 'Без рубрики')}
+              ${a.article_type === 'special' ? ' • ★ Спецпроєкт' : ''}
+            </div>
+            <strong style="font-family:'Playfair Display', serif; font-size:1.25rem;">${escapeHtml(a.title)}</strong>
+          </div>
+          <div style="display:flex; gap:8px; flex-shrink:0;">
+            ${a.status === 'published' ? `<a href="./article.html?slug=${encodeURIComponent(a.slug)}" target="_blank" class="btn-secondary">Переглянути ↗</a>` : ''}
+            <button class="btn-secondary" onclick="editArticle('${a.id}')">Редагувати</button>
+            <button class="btn-secondary btn-danger" onclick="deleteArticle('${a.id}')">Видалити</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('create-new-btn').addEventListener('click', () => {
+      resetEditor();
+      switchTab('tab-editor');
+    });
+
+    function resetEditor() {
+      document.getElementById('editor-mode-title').textContent = 'Новий матеріал';
+      document.getElementById('art-id').value = '';
+      document.getElementById('art-title').value = '';
+      document.getElementById('art-lead').value = '';
+      document.getElementById('art-type').value = 'standard';
+      document.getElementById('art-featured').checked = false;
+      document.getElementById('art-cover-url').value = '';
+      document.getElementById('art-cover-caption').value = '';
+      document.getElementById('cover-preview').style.display = 'none';
+      document.getElementById('art-author').value = 'Яна Огойко';
+      document.getElementById('art-author-role').value = 'Редакторка Brandy';
+      document.getElementById('art-slug').value = '';
+      document.getElementById('art-meta').value = '';
+      updateMetaCounter();
+      blocks = [{ type: 'p', text: '' }];
+      renderBlocks();
+    }
+
+    async function editArticle(id) {
+      const { data: a } = await db.from('articles').select('*').eq('id', id).single();
+      if (!a) return;
+
+      document.getElementById('editor-mode-title').textContent = 'Редагування матеріалу';
+      document.getElementById('art-id').value = a.id;
+      document.getElementById('art-title').value = a.title;
+      document.getElementById('art-lead').value = a.lead || '';
+      document.getElementById('art-category').value = a.category_id || '';
+      document.getElementById('art-type').value = a.article_type || 'standard';
+      document.getElementById('art-featured').checked = !!a.is_featured;
+      document.getElementById('art-cover-url').value = a.cover_url || '';
+      document.getElementById('art-cover-caption').value = a.cover_caption || '';
+
+      const preview = document.getElementById('cover-preview');
+      if (a.cover_url) {
+        preview.src = a.cover_url;
+        preview.style.display = 'block';
+      } else {
+        preview.style.display = 'none';
+      }
+
+      document.getElementById('art-author').value = a.author_name || 'Яна Огойко';
+      document.getElementById('art-author-role').value = a.author_role || '';
+      document.getElementById('art-slug').value = a.slug;
+      document.getElementById('art-meta').value = a.meta_description || '';
+      updateMetaCounter();
+
+      blocks = Array.isArray(a.content) && a.content.length > 0 ? a.content : [{ type: 'p', text: '' }];
+      renderBlocks();
+      switchTab('tab-editor');
+    }
+
+    async function deleteArticle(id) {
+      if (!confirm('Точно видалити цю статтю назавжди?')) return;
+      await db.from('articles').delete().eq('id', id);
+      showToast('Матеріал видалено');
+      loadAdminArticles();
+    }
+
+    // --- БЛОКОВИЙ РЕДАКТОР ---
+    const blockLabels = {
+      p: 'Абзац тексту',
+      h2: 'Підзаголовок розділу',
+      quote: 'Журнальна цитата',
+      callout: 'Плашка / Важливий акцент',
+      list: 'Нумерований або маркований список (кожен пункт з нового рядка)',
+      image: 'Ілюстрація в тексті'
+    };
+
+    function addBlock(type) {
+      if (type === 'image') {
+        blocks.push({ type: 'image', url: '', caption: '' });
+      } else if (type === 'callout') {
+        blocks.push({ type: 'callout', title: '', text: '' });
+      } else {
+        blocks.push({ type, text: '' });
+      }
+      renderBlocks();
+    }
+
+    function moveBlock(index, dir) {
+      const target = index + dir;
+      if (target < 0 || target >= blocks.length) return;
+      [blocks[index], blocks[target]] = [blocks[target], blocks[index]];
+      renderBlocks();
+    }
+
+    function removeBlock(index) {
+      blocks.splice(index, 1);
+      if (blocks.length === 0) blocks.push({ type: 'p', text: '' });
+      renderBlocks();
+    }
+
+    function renderBlocks() {
+      const container = document.getElementById('blocks-container');
+      container.innerHTML = blocks.map((b, idx) => {
+        let bodyHtml = '';
+
+        if (b.type === 'image') {
+          bodyHtml = `
+            <input type="file" accept="image/*" onchange="uploadInlineImage(event, ${idx})" style="font-size:0.8rem; margin-bottom:8px;">
+            <input type="text" class="input" value="${escapeHtml(b.url || '')}" oninput="blocks[${idx}].url=this.value" placeholder="URL зображення" style="margin-bottom:8px;">
+            <input type="text" class="input" value="${escapeHtml(b.caption || '')}" oninput="blocks[${idx}].caption=this.value" placeholder="Підпис під фото / джерело">
+            ${b.url ? `<img src="${escapeHtml(b.url)}" style="margin-top:8px; max-height:140px; border-radius:6px;">` : ''}
+          `;
+        } else if (b.type === 'callout') {
+          bodyHtml = `
+            <input type="text" class="input" value="${escapeHtml(b.title || '')}" oninput="blocks[${idx}].title=this.value" placeholder="Заголовок плашки (напр. Чеклист для команд)" style="margin-bottom:8px; font-weight:600;">
+            <textarea class="textarea" rows="3" oninput="blocks[${idx}].text=this.value" placeholder="Текст плашки...">${escapeHtml(b.text || '')}</textarea>
+          `;
+        } else {
+          bodyHtml = `
+            <textarea class="textarea block-editable" data-type="${b.type}" rows="${b.type === 'h2' ? 1 : 3}" oninput="blocks[${idx}].text=this.value" placeholder="Введіть текст...">${escapeHtml(b.text || '')}</textarea>
+          `;
+        }
+
+        return `
+          <div class="content-block">
+            <div class="block-header">
+              <span>${blockLabels[b.type] || b.type}</span>
+              <div class="block-actions">
+                <button type="button" class="block-mini-btn" onclick="moveBlock(${idx}, -1)">↑</button>
+                <button type="button" class="block-mini-btn" onclick="moveBlock(${idx}, 1)">↓</button>
+                <button type="button" class="block-mini-btn" onclick="removeBlock(${idx})">✕</button>
+              </div>
+            </div>
+            ${bodyHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Чиста вставка з Google Docs / Notion (розбиває текст на окремі абзаци без сміттєвих стилів)
+    document.getElementById('paste-clean-btn').addEventListener('click', async () => {
+      try {
+        const rawText = await navigator.clipboard.readText();
+        if (!rawText.trim()) {
+          showToast('Буфер обміну порожній');
+          return;
+        }
+        const paragraphs = rawText
+          .split(/\r?\n\s*\r?\n|\r?\n/)
+          .map(p => p.trim())
+          .filter(Boolean);
+
+        if (blocks.length === 1 && !blocks[0].text) {
+          blocks = [];
+        }
+
+        paragraphs.forEach(p => {
+          blocks.push({ type: 'p', text: p });
+        });
+
+        renderBlocks();
+        showToast(`Вставлено ${paragraphs.length} абзаців без зайвих стилів`);
+      } catch (e) {
+        alert('Дозвольте доступ до буфера обміну або вставте текст у блок вручну.');
+      }
+    });
+
+    // Журналістський типограф в один клік
+    function applyTypography(text) {
+      if (!text) return '';
+      return text
+        // Заміна лапок на українські «ялинки»
+        .replace(/(^|[\s(\[—])"([^"]+)"/g, '$1«$2»')
+        // Заміна дефіса з пробілами на довге тире
+        .replace(/\s+-\s+/g, ' — ')
+        .replace(/\s+–\s+/g, ' — ')
+        // Прибирання подвійних пробілів
+        .replace(/ {2,}/g, ' ');
+    }
+
+    document.getElementById('typograf-btn').addEventListener('click', () => {
+      document.getElementById('art-title').value = applyTypography(document.getElementById('art-title').value);
+      document.getElementById('art-lead').value = applyTypography(document.getElementById('art-lead').value);
+
+      blocks = blocks.map(b => {
+        if (b.text) b.text = applyTypography(b.text);
+        if (b.title) b.title = applyTypography(b.title);
+        if (b.caption) b.caption = applyTypography(b.caption);
+        return b;
+      });
+
+      renderBlocks();
+      showToast('Типограф застосовано: лапки й тире виправлено ✨');
+    });
+
+    // Завантаження файлів у Supabase Storage
+    async function uploadFileToStorage(file) {
+      const ext = file.name.split('.').pop();
+      const fileName = `${Date.now()}-${Math.random().toString(36).substring(2, 8)}.${ext}`;
+      const { error } = await db.storage.from('media').upload(fileName, file);
+      if (error) {
+        showToast('Помилка завантаження файлу');
+        return null;
+      }
+      const { data } = db.storage.from('media').getPublicUrl(fileName);
+      return data.publicUrl;
+    }
+
+    document.getElementById('cover-file-input').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      showToast('Завантажуємо обкладинку...');
+      const url = await uploadFileToStorage(file);
+      if (url) {
+        document.getElementById('art-cover-url').value = url;
+        const preview = document.getElementById('cover-preview');
+        preview.src = url;
+        preview.style.display = 'block';
+        showToast('Обкладинку завантажено ✓');
+      }
+    });
+
+    async function uploadInlineImage(event, idx) {
+      const file = event.target.files[0];
+      if (!file) return;
+      showToast('Завантажуємо ілюстрацію...');
+      const url = await uploadFileToStorage(file);
+      if (url) {
+        blocks[idx].url = url;
+        renderBlocks();
+        showToast('Ілюстрацію додано ✓');
+      }
+    }
+
+    // Транслітерація заголовка в URL (slug)
+    function transliterateUA(str) {
+      const map = {
+        'а':'a','б':'b','в':'v','г':'h','ґ':'g','д':'d','е':'e','є':'ye','ж':'zh','з':'z',
+        'и':'y','і':'i','ї':'yi','й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p',
+        'р':'r','с':'s','т':'t','у':'u','ф':'f','х':'kh','ц':'ts','ч':'ch','ш':'sh','щ':'shch',
+        'ь':'','ю':'yu','я':'ya'
+      };
+      return str.toLowerCase()
+        .split('')
+        .map(ch => map[ch] !== undefined ? map[ch] : ch)
+        .join('')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+    }
+
+    document.getElementById('art-title').addEventListener('input', (e) => {
+      const slugInput = document.getElementById('art-slug');
+      if (!document.getElementById('art-id').value) {
+        slugInput.value = transliterateUA(e.target.value);
+      }
+    });
+
+    function updateMetaCounter() {
+      const len = document.getElementById('art-meta').value.length;
+      const counter = document.getElementById('meta-counter');
+      counter.textContent = `${len} / 160`;
+      counter.style.color = (len >= 140 && len <= 165) ? 'var(--accent-success)' : 'var(--ink-subtle)';
+    }
+    document.getElementById('art-meta').addEventListener('input', updateMetaCounter);
+
+    // Збірка фінального HTML та розрахунок часу читання
+    function buildArticleHtml() {
+      let totalWords = 0;
+
+      const html = blocks.map(b => {
+        if (b.type === 'h2' && b.text) {
+          totalWords += b.text.split(/\s+/).length;
+          return `<h2>${escapeHtml(b.text)}</h2>`;
+        }
+        if (b.type === 'quote' && b.text) {
+          totalWords += b.text.split(/\s+/).length;
+          return `<blockquote>${escapeHtml(b.text)}</blockquote>`;
+        }
+        if (b.type === 'callout' && (b.title || b.text)) {
+          totalWords += ((b.title || '') + ' ' + (b.text || '')).split(/\s+/).length;
+          const formattedText = escapeHtml(b.text || '').replace(/\n/g, '<br>');
+          return `<div class="article-callout">${b.title ? `<strong>${escapeHtml(b.title)}</strong>` : ''}${formattedText}</div>`;
+        }
+        if (b.type === 'list' && b.text) {
+          totalWords += b.text.split(/\s+/).length;
+          const items = b.text.split('\n').map(line => line.trim()).filter(Boolean)
+            .map(line => `<li>${escapeHtml(line.replace(/^[-•*\d.]+\s*/, ''))}</li>`).join('');
+          return `<ul>${items}</ul>`;
+        }
+        if (b.type === 'image' && b.url) {
+          return `
+            <figure class="article-inline-figure">
+              <img src="${escapeHtml(b.url)}" alt="${escapeHtml(b.caption || '')}" loading="lazy">
+              ${b.caption ? `<figcaption>${escapeHtml(b.caption)}</figcaption>` : ''}
+            </figure>`;
+        }
+        if (b.text && b.text.trim()) {
+          totalWords += b.text.split(/\s+/).length;
+          return `<p>${escapeHtml(b.text)}</p>`;
+        }
+        return '';
+      }).join('\n');
+
+      const readingTime = Math.max(1, Math.round(totalWords / 180));
+      return { html, readingTime };
+    }
+
+    async function saveArticle(targetStatus) {
+      const title = document.getElementById('art-title').value.trim();
+      if (!title) {
+        showToast('Введіть заголовок статті');
+        return;
+      }
+
+      const id = document.getElementById('art-id').value;
+      const slug = document.getElementById('art-slug').value.trim() || transliterateUA(title);
+      const { html, readingTime } = buildArticleHtml();
+
+      const payload = {
+        title,
+        slug,
+        lead: document.getElementById('art-lead').value.trim(),
+        content: blocks,
+        content_html: html,
+        cover_url: document.getElementById('art-cover-url').value.trim(),
+        cover_caption: document.getElementById('art-cover-caption').value.trim(),
+        category_id: document.getElementById('art-category').value || null,
+        article_type: document.getElementById('art-type').value,
+        is_featured: document.getElementById('art-featured').checked,
+        author_name: document.getElementById('art-author').value.trim() || 'Яна Огойко',
+        author_role: document.getElementById('art-author-role').value.trim(),
+        meta_description: document.getElementById('art-meta').value.trim(),
+        reading_time: readingTime,
+        status: targetStatus
+      };
+
+      if (targetStatus === 'published') {
+        payload.published_at = new Date().toISOString();
+      }
+
+      let res;
+      if (id) {
+        res = await db.from('articles').update(payload).eq('id', id).select().single();
+      } else {
+        res = await db.from('articles').insert([payload]).select().single();
+      }
+
+      if (res.error) {
+        showToast('Помилка збереження: ' + res.error.message);
+      } else {
+        document.getElementById('art-id').value = res.data.id;
+        showToast(targetStatus === 'published' ? 'Опубліковано на сайті! 🎉' : 'Чернетку збережено');
+        loadAdminArticles();
+      }
+    }
+
+    document.getElementById('save-draft-btn').addEventListener('click', () => saveArticle('draft'));
+    document.getElementById('publish-btn').addEventListener('click', () => saveArticle('published'));
+
+    // --- НАЛАШТУВАННЯ ПІДВАЛУ І СОЦМЕРЕЖ ---
+    async function loadAdminSettings() {
+      const { data: s } = await db.from('settings').select('*').eq('id', 1).single();
+      if (!s) return;
+
+      document.getElementById('set-tagline').value = s.site_tagline || '';
+      document.getElementById('set-footer-desc').value = s.footer_description || '';
+      document.getElementById('set-cases').value = s.social_cases || '';
+      document.getElementById('set-telegram').value = s.social_telegram || '';
+      document.getElementById('set-instagram').value = s.social_instagram || '';
+      document.getElementById('set-threads').value = s.social_threads || '';
+      document.getElementById('set-tiktok').value = s.social_tiktok || '';
+      document.getElementById('set-youtube').value = s.social_youtube || '';
+      document.getElementById('set-email').value = s.contact_email || '';
+    }
+
+    document.getElementById('settings-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        site_tagline: document.getElementById('set-tagline').value.trim(),
+        footer_description: document.getElementById('set-footer-desc').value.trim(),
+        social_cases: document.getElementById('set-cases').value.trim(),
+        social_telegram: document.getElementById('set-telegram').value.trim(),
+        social_instagram: document.getElementById('set-instagram').value.trim(),
+        social_threads: document.getElementById('set-threads').value.trim(),
+        social_tiktok: document.getElementById('set-tiktok').value.trim(),
+        social_youtube: document.getElementById('set-youtube').value.trim(),
+        contact_email: document.getElementById('set-email').value.trim()
+      };
+
+      const { error } = await db.from('settings').update(payload).eq('id', 1);
+      if (error) {
+        showToast('Помилка збереження налаштувань');
+      } else {
+        showToast('Підвал і соцмережі оновлено ✓');
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', checkSession);
+  </script>
+</body>
+</html>
