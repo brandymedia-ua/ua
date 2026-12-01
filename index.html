@@ -13,12 +13,11 @@
 </head>
 <body>
 
-  <!-- Header -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="./index.html" class="header-brand">
         <img src="./logo.svg" alt="Brandy" class="header-logo">
-        <span class="header-tagline" id="header-tagline">Студентське медіа про маркетинг та рекламу</span>
+        <span class="header-tagline" id="header-tagline">Студентське медіа про український маркетинг, рекламу та комунікації</span>
       </a>
 
       <nav class="nav-categories" id="category-nav" aria-label="Рубрики">
@@ -28,12 +27,10 @@
   </header>
 
   <main>
-    <!-- Featured Hero Article -->
     <section class="featured-section" id="featured-section" style="display: none;">
       <div class="container" id="featured-container"></div>
     </section>
 
-    <!-- Articles Feed -->
     <section class="feed-section">
       <div class="container">
         <div class="section-header">
@@ -50,41 +47,7 @@
     </section>
   </main>
 
-  <!-- Impressive Footer -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <div class="footer-brand-row">
-            <img src="./logo.svg" alt="Brandy" class="footer-logo-inverted">
-            <span class="footer-name">Brandy</span>
-          </div>
-          <p class="footer-desc" id="footer-desc">
-            Ми пишемо про маркетинг так, як його роблять: серйозно, точно і з цікавістю.
-          </p>
-        </div>
-
-        <div>
-          <div class="footer-col-title">Видання</div>
-          <ul class="footer-links">
-            <li><a href="./index.html">Головна сторінка</a></li>
-            <li><a href="./manifesto.html">Маніфест редакції</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <div class="footer-col-title">Стежити та писати</div>
-          <ul class="footer-links" id="footer-socials">
-            <li><a href="https://cases.media/brandy" target="_blank" rel="noopener noreferrer">CASES Media <span>↗</span></a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>© 2026 Brandy. Усі права захищено.</span>
-      </div>
-    </div>
-  </footer>
+  <div id="site-footer-mount"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./assets/app.js"></script>
@@ -96,7 +59,6 @@
     async function loadHomePage() {
       await initFooterAndSettings();
 
-      // Завантаження рубрик
       const { data: categories } = await db
         .from('categories')
         .select('*')
@@ -105,7 +67,6 @@
       allCategories = categories || [];
       renderCategoryNav();
 
-      // Завантаження опублікованих статей
       const { data: articles, error } = await db
         .from('articles')
         .select('*, categories(name, slug)')
@@ -170,7 +131,6 @@
         return;
       }
 
-      // Головний матеріал показуємо тільки на вкладці "Усі матеріали"
       let feedList = filtered;
       if (currentCategory === 'all') {
         const featured = filtered.find(a => a.is_featured) || filtered[0];
@@ -179,11 +139,12 @@
         featuredSection.style.display = 'block';
         const catName = featured.categories ? featured.categories.name : 'Редакція';
         const isSpecial = featured.article_type === 'special';
+        const focal = featured.focal_point || '50% 50%';
 
         featuredContainer.innerHTML = `
           <a href="./article.html?slug=${encodeURIComponent(featured.slug)}" class="featured-card">
             <div class="featured-cover-wrap">
-              ${featured.cover_url ? `<img src="${escapeHtml(featured.cover_url)}" alt="${escapeHtml(featured.title)}">` : ''}
+              ${featured.cover_url ? `<img src="${escapeHtml(featured.cover_url)}" alt="${escapeHtml(featured.cover_alt || featured.title)}" style="object-position:${escapeHtml(focal)};">` : ''}
             </div>
             <div>
               <div class="meta-badges">
@@ -211,12 +172,14 @@
       grid.innerHTML = feedList.map(article => {
         const catName = article.categories ? article.categories.name : 'Стаття';
         const isSpecial = article.article_type === 'special';
+        const focal = article.focal_point || '50% 50%';
+        const hasAuthor = article.show_author !== false && article.author_name && article.author_name.trim() !== '';
 
         return `
           <a href="./article.html?slug=${encodeURIComponent(article.slug)}" class="article-card ${isSpecial ? 'is-special' : ''}">
             ${article.cover_url ? `
               <div class="card-cover">
-                <img src="${escapeHtml(article.cover_url)}" alt="${escapeHtml(article.title)}" loading="lazy">
+                <img src="${escapeHtml(article.cover_url)}" alt="${escapeHtml(article.cover_alt || article.title)}" style="object-position:${escapeHtml(focal)};" loading="lazy">
               </div>
             ` : ''}
             <div style="display:flex; flex-direction:column; flex:1;">
@@ -227,8 +190,7 @@
               <h3 class="card-title">${escapeHtml(article.title)}</h3>
               <p class="card-lead">${escapeHtml(article.lead || '')}</p>
               <div class="card-footer-meta">
-                <span>${escapeHtml(article.author_name)}</span>
-                <span>•</span>
+                ${hasAuthor ? `<span>${escapeHtml(article.author_name)}</span><span>•</span>` : ''}
                 <span>${formatDateUA(article.published_at)}</span>
                 <span>•</span>
                 <span>${article.reading_time || 3} хв</span>
