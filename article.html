@@ -10,7 +10,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./assets/style.css">
   <style>
-    /* Reading Progress Bar */
     .reading-progress {
       position: fixed;
       top: 0;
@@ -22,7 +21,6 @@
       transition: width 0.1s linear;
     }
 
-    /* Article Header */
     .article-header {
       padding: 56px 0 36px;
       text-align: center;
@@ -45,7 +43,7 @@
 
     .article-lead {
       font-size: clamp(1.08rem, 2.2vw, 1.24rem);
-      line-height: 1.6;
+      line-height: 1.62;
       color: var(--ink-muted);
       max-width: 700px;
       margin: 0 auto 28px;
@@ -62,11 +60,6 @@
       font-size: 0.85rem;
     }
 
-    .author-bar strong {
-      font-weight: 600;
-    }
-
-    /* Special Project Dark Header Variant */
     body.is-special-page .article-hero-special {
       background-color: var(--ink-color);
       color: var(--bg-color);
@@ -89,7 +82,6 @@
       color: var(--bg-color);
     }
 
-    /* Cover Image */
     .article-cover-figure {
       max-width: 960px;
       margin: 0 auto 48px;
@@ -109,16 +101,17 @@
       text-align: right;
     }
 
-    /* Editorial Typography (Article Body) */
+    /* Editorial Typography (No "essay wall of text") */
     .article-body {
       padding-bottom: 64px;
-      font-size: 1.07rem;
-      line-height: 1.78;
-      color: rgba(27, 27, 27, 0.9);
+      font-size: 1.08rem;
+      line-height: 1.76;
+      color: rgba(27, 27, 27, 0.92);
     }
 
     .article-body p {
       margin-bottom: 24px;
+      position: relative;
     }
 
     .article-body h2 {
@@ -147,12 +140,14 @@
 
     .article-body ul,
     .article-body ol {
-      margin: 0 0 26px 24px;
+      margin: 0 0 28px 0;
+      padding-left: 24px;
     }
 
     .article-body li {
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       padding-left: 6px;
+      line-height: 1.68;
     }
 
     .article-body blockquote {
@@ -176,11 +171,11 @@
       line-height: 1.7;
     }
 
-    .article-callout strong {
+    .article-callout strong.callout-title {
       display: block;
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.22rem;
-      margin-bottom: 8px;
+      font-size: 1.24rem;
+      margin-bottom: 10px;
       color: var(--ink-color);
     }
 
@@ -200,7 +195,211 @@
       margin-top: 8px;
     }
 
-    /* Share & Related */
+    /* Paragraph Margin Reactions */
+    .para-reactions-badge {
+      display: inline-flex;
+      gap: 4px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    .reaction-chip {
+      font-size: 0.74rem;
+      padding: 2px 7px;
+      border-radius: 100px;
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-subtle);
+      color: var(--ink-color);
+      cursor: pointer;
+    }
+
+    /* Floating Selection Menu (Medium / Zoomer style) */
+    .selection-popover {
+      position: absolute;
+      z-index: 150;
+      display: none;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 8px;
+      background-color: var(--ink-color);
+      color: var(--bg-color);
+      border-radius: 100px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+      transform: translate(-50%, -100%);
+      margin-top: -10px;
+    }
+
+    .sel-btn {
+      background: transparent;
+      border: none;
+      color: var(--bg-color);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 100px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .sel-btn:hover {
+      background: rgba(228, 226, 221, 0.18);
+    }
+
+    /* Live Readers Counter ("Multiplayer") */
+    .live-readers-pill {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 95;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      background-color: rgba(222, 220, 214, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      box-shadow: 0 4px 16px rgba(27, 27, 27, 0.08);
+    }
+
+    .avatars-stack {
+      display: flex;
+      align-items: center;
+    }
+
+    .mini-avatar {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid var(--bg-color);
+      margin-left: -6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .mini-avatar:first-child { margin-left: 0; }
+
+    /* Zoomer Fast-Scroll Easter Egg */
+    .easter-egg-banner {
+      position: fixed;
+      top: 90px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      z-index: 160;
+      background-color: var(--ink-color);
+      color: var(--bg-color);
+      padding: 12px 22px;
+      border-radius: 100px;
+      font-size: 0.86rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .easter-egg-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Tap-to-Read Stories Mode Overlay */
+    .stories-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background-color: var(--ink-color);
+      color: var(--bg-color);
+      display: none;
+      flex-direction: column;
+      padding: 20px;
+      user-select: none;
+    }
+
+    .stories-bars {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 18px;
+    }
+
+    .story-bar {
+      flex: 1;
+      height: 3px;
+      background: rgba(228, 226, 221, 0.25);
+      border-radius: 2px;
+    }
+
+    .story-bar.done {
+      background: var(--bg-color);
+    }
+
+    .story-card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .story-card-body h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.85rem;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .story-card-body p {
+      font-size: 1.12rem;
+      line-height: 1.65;
+      color: rgba(228, 226, 221, 0.9);
+    }
+
+    .story-tap-left,
+    .story-tap-right {
+      position: absolute;
+      top: 70px;
+      bottom: 0;
+      width: 38%;
+      z-index: 5;
+    }
+
+    .story-tap-left { left: 0; }
+    .story-tap-right { right: 0; }
+
+    /* Story Quote Modal */
+    .quote-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 320;
+      background: rgba(27, 27, 27, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .quote-modal-card {
+      background: var(--bg-color);
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+    }
+
     .share-bar {
       display: flex;
       align-items: center;
@@ -243,17 +442,17 @@
 
   <div class="reading-progress" id="reading-progress"></div>
 
-  <!-- Header -->
+  <!-- Header: БЕЗ посилання на маніфест, лише бренд, повернення та кнопка Сторіз-режиму -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="./index.html" class="header-brand">
         <img src="./logo.svg" alt="Brandy" class="header-logo">
-        <span class="header-tagline" id="header-tagline">Студентське медіа про маркетинг та рекламу</span>
+        <span class="header-tagline" id="header-tagline">Студентське медіа про український маркетинг, рекламу та комунікації</span>
       </a>
 
       <nav class="nav-categories">
+        <button type="button" class="nav-pill" id="open-stories-btn" style="border-color: var(--border-strong);">📱 Сторіз-режим</button>
         <a href="./index.html" class="nav-pill">← Усі матеріали</a>
-        <a href="./manifesto.html" class="nav-pill">Маніфест</a>
       </nav>
     </div>
   </header>
@@ -266,49 +465,72 @@
     </div>
   </main>
 
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <div class="footer-brand-row">
-            <img src="./logo.svg" alt="Brandy" class="footer-logo-inverted">
-            <span class="footer-name">Brandy</span>
-          </div>
-          <p class="footer-desc" id="footer-desc">
-            Ми пишемо про маркетинг так, як його роблять: серйозно, точно і з цікавістю.
-          </p>
-        </div>
+  <div id="site-footer-mount"></div>
 
-        <div>
-          <div class="footer-col-title">Видання</div>
-          <ul class="footer-links">
-            <li><a href="./index.html">Головна сторінка</a></li>
-            <li><a href="./manifesto.html">Маніфест редакції</a></li>
-          </ul>
-        </div>
+  <!-- Floating Selection Toolbar -->
+  <div class="selection-popover" id="selection-popover">
+    <button type="button" class="sel-btn" onclick="reactToParagraph('🔥')">🔥</button>
+    <button type="button" class="sel-btn" onclick="reactToParagraph('💀')">💀</button>
+    <button type="button" class="sel-btn" onclick="reactToParagraph('👀')">👀</button>
+    <span style="opacity:0.3;">|</span>
+    <button type="button" class="sel-btn" id="make-story-quote-btn">В цитати (Stories)</button>
+  </div>
 
-        <div>
-          <div class="footer-col-title">Стежити та писати</div>
-          <ul class="footer-links" id="footer-socials"></ul>
-        </div>
-      </div>
+  <!-- Multiplayer Live Readers Pill -->
+  <div class="live-readers-pill" id="live-readers-pill" style="display:none;">
+    <div class="avatars-stack" id="live-avatars"></div>
+    <span id="live-readers-text">Зараз читають: 2</span>
+  </div>
 
-      <div class="footer-bottom">
-        <span>© 2026 Brandy. Усі права захищено.</span>
+  <!-- Easter Egg Toast -->
+  <div class="easter-egg-banner" id="easter-egg-banner">
+    <span>Ого, оце ти швидко читаєш. Може, все ж повернешся?)</span>
+    <button type="button" onclick="window.scrollTo({top:0, behavior:'smooth'}); this.parentElement.classList.remove('show');" style="background:var(--bg-color); color:var(--ink-color); border:none; padding:5px 12px; border-radius:100px; font-weight:600; cursor:pointer;">На початок ↑</button>
+  </div>
+
+  <!-- Tap-to-Read Stories Mode -->
+  <div class="stories-overlay" id="stories-overlay">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; z-index:10;">
+      <span style="font-size:0.82rem; opacity:0.7;">Brandy • Tap-to-Read</span>
+      <button type="button" id="close-stories-btn" style="background:transparent; border:1px solid rgba(255,255,255,0.3); color:#fff; padding:5px 14px; border-radius:100px; cursor:pointer;">Закрити ✕</button>
+    </div>
+    <div class="stories-bars" id="stories-bars"></div>
+    <div class="story-card-body" id="story-card-body"></div>
+    <div class="story-tap-left" id="story-prev"></div>
+    <div class="story-tap-right" id="story-next"></div>
+  </div>
+
+  <!-- Quote Generator Modal -->
+  <div class="quote-modal" id="quote-modal">
+    <div class="quote-modal-card">
+      <canvas id="quote-canvas" width="1080" height="1920" style="width:100%; max-height:420px; object-fit:contain; border-radius:14px; margin-bottom:16px;"></canvas>
+      <div style="display:flex; gap:10px; justify-content:center;">
+        <button type="button" class="btn-outline" id="download-quote-btn" style="background:var(--ink-color); color:var(--bg-color);">Завантажити для Stories</button>
+        <button type="button" class="btn-outline" onclick="document.getElementById('quote-modal').style.display='none'">Закрити</button>
       </div>
     </div>
-  </footer>
+  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./assets/app.js"></script>
   <script>
-    // Прогрес-бар читання
+    let currentArticle = null;
+    let selectedParagraphIndex = null;
+    let selectedQuoteText = '';
+    const pageOpenedAt = Date.now();
+    let easterEggShown = false;
+
     window.addEventListener('scroll', () => {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
       document.getElementById('reading-progress').style.width = `${Math.min(100, progress)}%`;
+
+      // Пасхалка при швидкому проскролі до кінця за 3 секунди
+      if (progress > 92 && !easterEggShown && (Date.now() - pageOpenedAt) < 3500) {
+        easterEggShown = true;
+        document.getElementById('easter-egg-banner').classList.add('show');
+      }
     });
 
     async function loadArticle() {
@@ -323,8 +545,7 @@
           <div class="container-narrow" style="padding: 64px 24px;">
             <div class="state-box">
               <h3>Матеріал не знайдено</h3>
-              <p style="margin-bottom:20px;">Посилання неповне або статтю було переміщено.</p>
-              <a href="./index.html" class="btn-outline">Повернутися на головну</a>
+              <a href="./index.html" class="btn-outline" style="margin-top:16px;">Повернутися на головну</a>
             </div>
           </div>`;
         return;
@@ -342,15 +563,15 @@
           <div class="container-narrow" style="padding: 64px 24px;">
             <div class="state-box">
               <h3>Матеріал не знайдено</h3>
-              <p style="margin-bottom:20px;">Можливо, стаття ще в чернетках або видалена.</p>
-              <a href="./index.html" class="btn-outline">На головну</a>
+              <a href="./index.html" class="btn-outline" style="margin-top:16px;">На головну</a>
             </div>
           </div>`;
         return;
       }
 
-      // SEO заголовки
+      currentArticle = article;
       document.title = `${article.title} — Brandy`;
+
       if (article.meta_description) {
         let metaDesc = document.querySelector('meta[name="description"]');
         if (!metaDesc) {
@@ -362,11 +583,10 @@
       }
 
       const isSpecial = article.article_type === 'special';
-      if (isSpecial) {
-        document.body.classList.add('is-special-page');
-      }
+      if (isSpecial) document.body.classList.add('is-special-page');
 
       const catName = article.categories ? article.categories.name : 'Публікація';
+      const hasAuthor = article.show_author !== false && article.author_name && article.author_name.trim() !== '';
 
       root.innerHTML = `
         <article>
@@ -375,36 +595,36 @@
               <div class="meta-badges">
                 ${isSpecial ? '<span class="badge-special">Спецпроєкт</span>' : ''}
                 <span class="badge-cat">${escapeHtml(catName)}</span>
-                <span class="meta-info">${formatDateUA(article.published_at)} • ${article.reading_time || 3} хв читання</span>
+                <time class="meta-info" datetime="${article.published_at}">${formatDateUA(article.published_at)} • ${article.reading_time || 3} хв читання</time>
               </div>
 
               <h1 class="article-title">${escapeHtml(article.title)}</h1>
 
               ${article.lead ? `<p class="article-lead">${escapeHtml(article.lead)}</p>` : ''}
 
-              <div class="author-bar">
-                <span>Автор: <strong>${escapeHtml(article.author_name)}</strong>${article.author_role ? `, ${escapeHtml(article.author_role)}` : ''}</span>
-              </div>
+              ${hasAuthor ? `
+                <div class="author-bar">
+                  <span>Автор: <strong>${escapeHtml(article.author_name)}</strong>${article.author_role ? `, ${escapeHtml(article.author_role)}` : ''}</span>
+                </div>
+              ` : ''}
             </header>
           </div>
 
           ${article.cover_url ? `
             <figure class="article-cover-figure">
-              <img src="${escapeHtml(article.cover_url)}" alt="${escapeHtml(article.title)}">
+              <img src="${escapeHtml(article.cover_url)}" alt="${escapeHtml(article.cover_alt || article.title)}">
               ${article.cover_caption ? `<figcaption class="article-cover-caption">${escapeHtml(article.cover_caption)}</figcaption>` : ''}
             </figure>
           ` : ''}
 
           <div class="container-narrow">
-            <div class="article-body">
+            <div class="article-body" id="article-body-content">
               ${article.content_html || '<p>Текст матеріалу порожній.</p>'}
             </div>
 
             <div class="share-bar">
               <span class="meta-info">Опубліковано в Brandy • ${formatDateUA(article.published_at)}</span>
-              <div style="display:flex; gap:10px;">
-                <button class="btn-outline" id="copy-link-btn">Скопіювати посилання</button>
-              </div>
+              <button class="btn-outline" id="copy-link-btn">Скопіювати посилання</button>
             </div>
           </div>
         </article>
@@ -419,7 +639,12 @@
         </section>
       `;
 
-      // Копіювання посилання
+      initInteractiveWidgets();
+      renderParagraphReactions();
+      setupSelectionPopover();
+      setupStoriesMode();
+      initLivePresence(article.id);
+
       const copyBtn = document.getElementById('copy-link-btn');
       copyBtn.addEventListener('click', async () => {
         await navigator.clipboard.writeText(window.location.href);
@@ -427,7 +652,6 @@
         setTimeout(() => { copyBtn.textContent = 'Скопіювати посилання'; }, 2500);
       });
 
-      // Завантаження схожих статей
       const { data: related } = await db
         .from('articles')
         .select('*, categories(name, slug)')
@@ -442,7 +666,7 @@
           <a href="./article.html?slug=${encodeURIComponent(rel.slug)}" class="article-card">
             ${rel.cover_url ? `
               <div class="card-cover">
-                <img src="${escapeHtml(rel.cover_url)}" alt="${escapeHtml(rel.title)}" loading="lazy">
+                <img src="${escapeHtml(rel.cover_url)}" alt="${escapeHtml(rel.cover_alt || rel.title)}" loading="lazy">
               </div>
             ` : ''}
             <div class="meta-badges">
@@ -453,6 +677,227 @@
           </a>
         `).join('');
       }
+    }
+
+    // Ініціалізація інтерактивних блоків (Before/After, Hotspots, Swatches)
+    function initInteractiveWidgets() {
+      document.querySelectorAll('.ba-slider').forEach(slider => {
+        const range = slider.querySelector('.ba-range');
+        const beforeWrap = slider.querySelector('.ba-before-wrap');
+        const handle = slider.querySelector('.ba-handle');
+        if (!range) return;
+        range.addEventListener('input', () => {
+          const val = range.value + '%';
+          beforeWrap.style.width = val;
+          handle.style.left = val;
+        });
+      });
+
+      document.querySelectorAll('.hotspot-pin').forEach(pin => {
+        pin.addEventListener('click', (e) => {
+          e.stopPropagation();
+          pin.classList.toggle('active');
+        });
+      });
+
+      document.querySelectorAll('.color-swatch-pill').forEach(pill => {
+        pill.addEventListener('click', async () => {
+          const hex = pill.dataset.hex;
+          if (!hex) return;
+          await navigator.clipboard.writeText(hex);
+          const orig = pill.innerHTML;
+          pill.innerHTML = `<span class="color-dot" style="background:${hex}"></span> Скопійовано!`;
+          setTimeout(() => { pill.innerHTML = orig; }, 1400);
+        });
+      });
+    }
+
+    // Відображення емодзі-реакцій біля абзаців
+    function renderParagraphReactions() {
+      const paragraphs = document.querySelectorAll('#article-body-content p');
+      const reactions = currentArticle.reactions || {};
+
+      paragraphs.forEach((p, idx) => {
+        p.dataset.pIndex = idx;
+        const existingBadge = p.querySelector('.para-reactions-badge');
+        if (existingBadge) existingBadge.remove();
+
+        const pData = reactions[idx];
+        if (pData && Object.keys(pData).length > 0) {
+          const badge = document.createElement('span');
+          badge.className = 'para-reactions-badge';
+          badge.innerHTML = Object.entries(pData)
+            .map(([emoji, count]) => `<button type="button" class="reaction-chip" onclick="selectedParagraphIndex=${idx}; reactToParagraph('${emoji}')">${emoji} ${count}</button>`)
+            .join('');
+          p.appendChild(badge);
+        }
+      });
+    }
+
+    async function reactToParagraph(emoji) {
+      if (selectedParagraphIndex === null || !currentArticle) return;
+      const reactions = currentArticle.reactions || {};
+      if (!reactions[selectedParagraphIndex]) reactions[selectedParagraphIndex] = {};
+      reactions[selectedParagraphIndex][emoji] = (reactions[selectedParagraphIndex][emoji] || 0) + 1;
+
+      currentArticle.reactions = reactions;
+      renderParagraphReactions();
+      document.getElementById('selection-popover').style.display = 'none';
+
+      await db.from('articles').update({ reactions }).eq('id', currentArticle.id);
+    }
+
+    // Плаваюче меню виділення тексту + генератор картки для Stories
+    function setupSelectionPopover() {
+      const popover = document.getElementById('selection-popover');
+      const bodyEl = document.getElementById('article-body-content');
+
+      document.addEventListener('mouseup', () => {
+        const sel = window.getSelection();
+        const text = sel.toString().trim();
+        if (!text || text.length < 6 || !bodyEl.contains(sel.anchorNode)) {
+          popover.style.display = 'none';
+          return;
+        }
+
+        const pEl = sel.anchorNode.nodeType === 1
+          ? sel.anchorNode.closest('p')
+          : sel.anchorNode.parentElement.closest('p');
+
+        selectedParagraphIndex = pEl ? parseInt(pEl.dataset.pIndex, 10) : 0;
+        selectedQuoteText = text.slice(0, 260);
+
+        const rect = sel.getRangeAt(0).getBoundingClientRect();
+        popover.style.left = `${rect.left + rect.width / 2 + window.scrollX}px`;
+        popover.style.top = `${rect.top + window.scrollY}px`;
+        popover.style.display = 'flex';
+      });
+
+      document.getElementById('make-story-quote-btn').addEventListener('click', () => {
+        popover.style.display = 'none';
+        generateStoryQuoteCard(selectedQuoteText, currentArticle.title);
+      });
+    }
+
+    function generateStoryQuoteCard(quote, articleTitle) {
+      const canvas = document.getElementById('quote-canvas');
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#E4E2DD';
+      ctx.fillRect(0, 0, 1080, 1920);
+
+      ctx.strokeStyle = '#1B1B1B';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(56, 56, 968, 1808);
+
+      ctx.fillStyle = '#1B1B1B';
+      ctx.font = 'bold 42px Onest, sans-serif';
+      ctx.fillText('brandy', 110, 160);
+
+      ctx.font = 'italic 58px Georgia, serif';
+      const words = `«${quote}»`.split(' ');
+      let line = '';
+      let y = 520;
+      for (let n = 0; n < words.length; n++) {
+        const testLine = line + words[n] + ' ';
+        if (ctx.measureText(testLine).width > 840 && n > 0) {
+          ctx.fillText(line, 110, y);
+          line = words[n] + ' ';
+          y += 78;
+        } else {
+          line = testLine;
+        }
+      }
+      ctx.fillText(line, 110, y);
+
+      ctx.font = '500 32px Onest, sans-serif';
+      ctx.fillStyle = 'rgba(27,27,27,0.7)';
+      ctx.fillText(articleTitle.slice(0, 48) + (articleTitle.length > 48 ? '...' : ''), 110, 1740);
+
+      document.getElementById('quote-modal').style.display = 'flex';
+
+      document.getElementById('download-quote-btn').onclick = () => {
+        const link = document.createElement('a');
+        link.download = 'brandy-quote-story.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      };
+    }
+
+    // Tap-to-Read Stories Mode
+    function setupStoriesMode() {
+      const overlay = document.getElementById('stories-overlay');
+      const barsEl = document.getElementById('stories-bars');
+      const cardEl = document.getElementById('story-card-body');
+      let slides = [];
+      let idx = 0;
+
+      document.getElementById('open-stories-btn').addEventListener('click', () => {
+        slides = [{ title: currentArticle.title, text: currentArticle.lead || 'Гортай картки тапами по краях екрана' }];
+        document.querySelectorAll('#article-body-content p, #article-body-content blockquote').forEach(el => {
+          const txt = el.textContent.trim();
+          if (txt.length > 20) slides.push({ title: '', text: txt });
+        });
+        idx = 0;
+        renderSlide();
+        overlay.style.display = 'flex';
+      });
+
+      document.getElementById('close-stories-btn').addEventListener('click', () => {
+        overlay.style.display = 'none';
+      });
+
+      document.getElementById('story-prev').addEventListener('click', () => {
+        if (idx > 0) { idx--; renderSlide(); }
+      });
+
+      document.getElementById('story-next').addEventListener('click', () => {
+        if (idx < slides.length - 1) { idx++; renderSlide(); }
+        else { overlay.style.display = 'none'; }
+      });
+
+      function renderSlide() {
+        barsEl.innerHTML = slides.map((_, i) => `<div class="story-bar ${i <= idx ? 'done' : ''}"></div>`).join('');
+        const s = slides[idx];
+        cardEl.innerHTML = `
+          ${s.title ? `<h2>${escapeHtml(s.title)}</h2>` : ''}
+          <p>${escapeHtml(s.text)}</p>
+        `;
+      }
+    }
+
+    // Live Readers ("Зараз читають") через Supabase Realtime Presence
+    function initLivePresence(articleId) {
+      const colors = ['#1B1B1B', '#B8332A', '#246A46', '#4A5D7E', '#8A5A36'];
+      const labels = ['Я', 'К', 'М', 'А', 'С', 'О', 'Д'];
+      const myColor = colors[Math.floor(Math.random() * colors.length)];
+      const myLabel = labels[Math.floor(Math.random() * labels.length)];
+
+      const channel = db.channel(`readers-${articleId}`, {
+        config: { presence: { key: Math.random().toString(36).slice(2) } }
+      });
+
+      channel.on('presence', { event: 'sync' }, () => {
+        const state = channel.presenceState();
+        const users = Object.values(state).flat();
+        const count = Math.max(1, users.length);
+
+        const pill = document.getElementById('live-readers-pill');
+        const avatars = document.getElementById('live-avatars');
+        const text = document.getElementById('live-readers-text');
+
+        pill.style.display = 'inline-flex';
+        text.textContent = `Зараз читають: ${count}`;
+        avatars.innerHTML = users.slice(0, 4).map(u => `
+          <span class="mini-avatar" style="background:${u.color || '#1B1B1B'}">${u.label || 'B'}</span>
+        `).join('');
+      });
+
+      channel.subscribe(async (status) => {
+        if (status === 'SUBSCRIBED') {
+          await channel.track({ color: myColor, label: myLabel });
+        }
+      });
     }
 
     document.addEventListener('DOMContentLoaded', loadArticle);
