@@ -3,7 +3,6 @@ const SUPABASE_ANON_KEY = 'sb_publishable_33Lpq1kOT-d7hOmGii5Nuw_0uniDpkZ';
 
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-// Форматування дати українською
 function formatDateUA(isoString) {
   if (!isoString) return '';
   const date = new Date(isoString);
@@ -14,7 +13,6 @@ function formatDateUA(isoString) {
   });
 }
 
-// Захист від XSS
 function escapeHtml(str) {
   if (!str) return '';
   return String(str)
@@ -25,7 +23,41 @@ function escapeHtml(str) {
     .replace(/'/g, '&#039;');
 }
 
-// Єдиний стандарт підвалу для всіх сторінок сайту
+// Дозволяє безпечне внутрішнє форматування в тексті (жирний, курсив, посилання, палітра, шрифти)
+function sanitizeRichInline(htmlStr) {
+  if (!htmlStr) return '';
+  const allowedTags = ['B', 'STRONG', 'I', 'EM', 'U', 'A', 'SPAN', 'BR'];
+  const temp = document.createElement('div');
+  temp.innerHTML = htmlStr;
+
+  function cleanNode(node) {
+    Array.from(node.childNodes).forEach(child => {
+      if (child.nodeType === 1) {
+        if (!allowedTags.includes(child.tagName)) {
+          const text = document.createTextNode(child.textContent);
+          node.replaceChild(text, child);
+        } else {
+          Array.from(child.attributes).forEach(attr => {
+            const safeAttrs = ['href', 'target', 'rel', 'class', 'data-hex', 'style'];
+            if (!safeAttrs.includes(attr.name)) {
+              child.removeAttribute(attr.name);
+            }
+          });
+          if (child.tagName === 'A') {
+            child.setAttribute('target', '_blank');
+            child.setAttribute('rel', 'noopener noreferrer');
+          }
+          cleanNode(child);
+        }
+      }
+    });
+  }
+
+  cleanNode(temp);
+  return temp.innerHTML;
+}
+
+// Єдиний стандарт підвалу для всіх сторінок сайту (маніфест лише тут)
 function renderBaseFooter() {
   const mount = document.getElementById('site-footer-mount');
   if (!mount) return;
@@ -73,9 +105,7 @@ function renderBaseFooter() {
   `;
 }
 
-// Завантаження даних із Supabase для шапки та підвалу
 async function initFooterAndSettings() {
-  // Спочатку миттєво малюємо каркас підвалу
   renderBaseFooter();
 
   const { data: settings, error } = await db
