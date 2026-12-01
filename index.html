@@ -3,401 +3,252 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Brandy — студентське медіа про маркетинг</title>
+  <title>Brandy — студентське медіа про український маркетинг, рекламу та комунікації</title>
+  <meta name="description" content="Пишемо про український маркетинг, рекламу та комунікації серйозно, точно і з цікавістю. Розбори кейсів, дослідження ринку та спецпроєкти.">
   <link rel="icon" type="image/svg+xml" href="./logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-color: #E4E2DD;
-      --surface-color: #DEDCD6;
-      --ink-color: #1B1B1B;
-      --ink-muted: rgba(27, 27, 27, 0.76);
-      --border-subtle: rgba(27, 27, 27, 0.14);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background-color: var(--bg-color);
-      color: var(--ink-color);
-      font-family: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 16px;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 64px 28px 104px;
-    }
-
-    /* Logo Hero */
-    .hero {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      margin-bottom: 64px;
-    }
-
-    .brand-logo {
-      width: 118px;
-      height: auto;
-      display: block;
-      margin-bottom: 36px;
-      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .brand-logo:hover {
-      transform: scale(1.03);
-    }
-
-    .manifesto-title {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(2.6rem, 6vw, 3.8rem);
-      font-weight: 600;
-      line-height: 1.08;
-      letter-spacing: -0.02em;
-      margin-bottom: 24px;
-    }
-
-    .manifesto-title em {
-      font-style: italic;
-      font-weight: 500;
-    }
-
-    .lead-quote {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(1.25rem, 2.8vw, 1.55rem);
-      line-height: 1.45;
-      font-weight: 500;
-      max-width: 600px;
-      margin: 0 auto 36px;
-      color: var(--ink-color);
-    }
-
-    /* Intro Box with Backdrop */
-    .intro-card {
-      width: 100%;
-      max-width: 720px;
-      background-color: var(--surface-color);
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      padding: 28px 34px;
-      text-align: justify;
-      hyphens: auto;
-      font-size: 1.03rem;
-      line-height: 1.72;
-      color: var(--ink-muted);
-    }
-
-    .intro-card strong {
-      color: var(--ink-color);
-      font-weight: 600;
-    }
-
-    /* Two-Column Manifesto Grid */
-    .principles-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      column-gap: 52px;
-      row-gap: 44px;
-      margin-bottom: 72px;
-    }
-
-    .principle-item {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .principle-item.full-width {
-      grid-column: 1 / -1;
-      padding-top: 12px;
-    }
-
-    .principle-num {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-style: italic;
-      font-size: 1.35rem;
-      font-weight: 600;
-      color: var(--ink-color);
-      margin-bottom: 8px;
-      display: block;
-    }
-
-    .principle-item h2 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(1.35rem, 2.5vw, 1.62rem);
-      font-weight: 600;
-      line-height: 1.24;
-      letter-spacing: -0.01em;
-      margin-bottom: 14px;
-      text-align: left;
-    }
-
-    .principle-item p {
-      font-size: 0.97rem;
-      line-height: 1.68;
-      color: var(--ink-muted);
-      text-align: justify;
-      hyphens: auto;
-    }
-
-    /* Scroll Reveal Animation */
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: opacity, transform;
-    }
-
-    .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Clean Footer */
-    .footer {
-      font-size: 0.88rem;
-      color: var(--ink-muted);
-      text-align: center;
-    }
-
-    .footer strong {
-      color: var(--ink-color);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    /* Fixed Bottom-Left CASES Media Badge */
-    .cases-badge {
-      position: fixed;
-      left: 24px;
-      bottom: 24px;
-      z-index: 100;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 16px;
-      background-color: rgba(222, 220, 214, 0.92);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid var(--border-subtle);
-      border-radius: 100px;
-      color: var(--ink-color);
-      text-decoration: none;
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      box-shadow: 0 4px 16px rgba(27, 27, 27, 0.06);
-      transition: background-color 0.25s ease,
-                  color 0.25s ease,
-                  transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 0.25s ease;
-    }
-
-    .cases-badge:hover {
-      background-color: var(--ink-color);
-      color: var(--bg-color);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(27, 27, 27, 0.14);
-    }
-
-    .cases-badge-logo {
-      height: 12px;
-      width: auto;
-      display: block;
-      fill: currentColor;
-    }
-
-    .cases-badge-arrow {
-      font-size: 0.9rem;
-      line-height: 1;
-      opacity: 0.7;
-      transition: transform 0.25s ease, opacity 0.25s ease;
-    }
-
-    .cases-badge:hover .cases-badge-arrow {
-      transform: translate(2px, -2px);
-      opacity: 1;
-    }
-
-    @media (max-width: 720px) {
-      .container {
-        padding: 44px 20px 96px;
-      }
-
-      .intro-card {
-        padding: 22px 22px;
-        border-radius: 16px;
-        text-align: left;
-      }
-
-      .principles-grid {
-        grid-template-columns: 1fr;
-        row-gap: 36px;
-      }
-
-      .principle-item.full-width {
-        padding-top: 0;
-      }
-
-      .cases-badge {
-        left: 16px;
-        bottom: 16px;
-        padding: 9px 14px;
-        font-size: 0.78rem;
-      }
-
-      .cases-badge-logo {
-        height: 11px;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="./assets/style.css">
 </head>
 <body>
 
-  <main class="container">
-    <!-- Hero & Intro -->
-    <header class="hero">
-      <img src="./logo.svg" alt="Логотип Brandy" class="brand-logo reveal">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="header-brand">
+        <img src="./logo.svg" alt="Brandy" class="header-logo">
+        <span class="header-tagline" id="header-tagline">Студентське медіа про маркетинг та рекламу</span>
+      </a>
 
-      <h1 class="manifesto-title reveal">Маніфест <em>Brandy</em></h1>
+      <nav class="nav-categories" id="category-nav" aria-label="Рубрики">
+        <button class="nav-pill active" data-category="all">Усі матеріали</button>
+      </nav>
+    </div>
+  </header>
 
-      <p class="lead-quote reveal">
-        Ми пишемо про маркетинг так, як його роблять: серйозно, точно і з цікавістю.
-      </p>
-
-      <div class="intro-card reveal">
-        <p>
-          <strong>Brandy</strong> — студентське медіа про український маркетинг, рекламу та комунікації. Ми студенти, але працюємо за професійними стандартами.
-        </p>
-      </div>
-    </header>
-
-    <!-- 7 Principles -->
-    <section class="principles-grid" aria-label="Принципи видання">
-      <article class="principle-item reveal">
-        <span class="principle-num">01.</span>
-        <h2>Ми дивимося на ринок поглядом нового покоління.</h2>
-        <p>
-          Ми знаємо, як працюють нові інструменти, бо користуємося ними щодня. Ми бачимо, що змінюється в медіа, соцмережах, дизайні та споживчій поведінці, ще до того, як це стане трендом у звітах. Цей погляд ми вважаємо головною перевагою.
-        </p>
-      </article>
-
-      <article class="principle-item reveal">
-        <span class="principle-num">02.</span>
-        <h2>Ми пишемо про ідеї, а не про гучні імена.</h2>
-        <p>
-          Хороша ідея не залежить від бюджету, агенції чи прізвища автора. Ми шукаємо сильні концепції, чесні інсайти й нестандартні рішення, де б вони не народилися: у столичному університеті, коледжі чи шкільному гуртку.
-        </p>
-      </article>
-
-      <article class="principle-item reveal">
-        <span class="principle-num">03.</span>
-        <h2>Ми поважаємо факти.</h2>
-        <p>
-          Кожну цифру перевіряємо, кожне джерело називаємо, кожну помилку визнаємо й виправляємо. Ми відрізняємо новину від реклами, а аналіз від думки. Матеріал не потрапляє до видання тільки тому, що про це просять.
-        </p>
-      </article>
-
-      <article class="principle-item reveal">
-        <span class="principle-num">04.</span>
-        <h2>Ми не продаємо і не прикрашаємо.</h2>
-        <p>
-          Brandy не рекламує конкурси, бренди й університети. Ми описуємо події та роботи такими, якими вони є, з контекстом, критичним поглядом і розумінням, чому це важливо для індустрії.
-        </p>
-      </article>
-
-      <article class="principle-item reveal">
-        <span class="principle-num">05.</span>
-        <h2>Ми показуємо, як це зроблено.</h2>
-        <p>
-          Результат без процесу нічого не пояснює. Тому ми розбираємо кейси: яка була проблема, який інсайт знайшли, чому рішення спрацювало, а де могло бути краще. Читач має виходити з тексту з новою навичкою, а не лише з враженням.
-        </p>
-      </article>
-
-      <article class="principle-item reveal">
-        <span class="principle-num">06.</span>
-        <h2>Ми говоримо українською і про Україну.</h2>
-        <p>
-          Український маркетинг працює в умовах війни, змін і невизначеності. Це не привід знижувати планку, а причина робити ще точніше й сміливіше. Ми пишемо про ринок, який формується просто зараз, і хочемо бути частиною його історії.
-        </p>
-      </article>
-
-      <article class="principle-item full-width reveal">
-        <span class="principle-num">07.</span>
-        <h2>Ми відкриті.</h2>
-        <p>
-          Brandy — майданчик для всіх, хто створює й думає про комунікації: студентів, викладачів, практиків. Ми відкриті до нових авторів, дискусій і критики на свою адресу.
-        </p>
-      </article>
+  <main>
+    <!-- Featured Hero Article -->
+    <section class="featured-section" id="featured-section" style="display: none;">
+      <div class="container" id="featured-container"></div>
     </section>
 
-    <!-- Footer -->
-    <footer class="footer reveal">
-      <span><strong>brandy</strong> &nbsp;•&nbsp; Студентське медіа про маркетинг</span>
-    </footer>
+    <!-- Articles Feed -->
+    <section class="feed-section">
+      <div class="container">
+        <div class="section-header">
+          <h1 class="section-title" id="feed-heading">Останні публікації</h1>
+          <span class="meta-info" id="articles-count"></span>
+        </div>
+
+        <div class="articles-grid" id="articles-grid">
+          <div class="state-box" style="grid-column: 1 / -1;">
+            <p>Завантажуємо матеріали редакції...</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Fixed CASES Media Badge -->
-  <a href="https://cases.media/brandy" target="_blank" rel="noopener noreferrer" class="cases-badge" aria-label="Сторінка Brandy на CASES Media">
-    <span>Ми на CASES</span>
-    <svg class="cases-badge-logo" viewBox="0 0 540 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <!-- C -->
-      <path d="M50 0A50 50 0 1 0 85.36 85.36L50 50L85.36 14.64A49.8 49.8 0 0 0 50 0Z"/>
-      <!-- A -->
-      <polygon points="155,0 108,100 202,100"/>
-      <!-- S -->
-      <path d="M225 50A45 45 0 0 1 315 50H293A23 23 0 0 0 247 50H225ZM305 50A45 45 0 0 1 215 50H237A23 23 0 0 0 283 50H305Z"/>
-      <!-- E -->
-      <polygon points="375,0 425,50 375,100 325,50"/>
-      <!-- S -->
-      <path d="M445 50A45 45 0 0 1 535 50H513A23 23 0 0 0 467 50H445ZM525 50A45 45 0 0 1 435 50H457A23 23 0 0 0 503 50H525Z"/>
-    </svg>
-    <span class="cases-badge-arrow">↗</span>
-  </a>
+  <!-- Impressive Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-row">
+            <img src="./logo.svg" alt="Brandy" class="footer-logo-inverted">
+            <span class="footer-name">Brandy</span>
+          </div>
+          <p class="footer-desc" id="footer-desc">
+            Ми пишемо про маркетинг так, як його роблять: серйозно, точно і з цікавістю. Студентське медіа про український маркетинг, рекламу та комунікації.
+          </p>
+        </div>
 
+        <div>
+          <div class="footer-col-title">Видання</div>
+          <ul class="footer-links">
+            <li><a href="./index.html">Головна сторінка</a></li>
+            <li><a href="./manifesto.html">Маніфест редакції</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Стежити та писати</div>
+          <ul class="footer-links" id="footer-socials">
+            <li><a href="https://cases.media/brandy" target="_blank" rel="noopener noreferrer">CASES Media <span>↗</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Brandy. Усі права захищено.</span>
+        <span>Працюємо за стандартами журналістської етики</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./assets/app.js"></script>
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const revealElements = document.querySelectorAll('.reveal');
+    let allArticles = [];
+    let allCategories = [];
+    let currentCategory = 'all';
 
-      const observer = new IntersectionObserver((entries, obs) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            obs.unobserve(entry.target);
-          }
+    async function loadHomePage() {
+      await initFooterAndSettings();
+
+      // Завантаження рубрик
+      const { data: categories } = await db
+        .from('categories')
+        .select('*')
+        .order('sort_order', { ascending: true });
+
+      allCategories = categories || [];
+      renderCategoryNav();
+
+      // Завантаження опублікованих статей
+      const { data: articles, error } = await db
+        .from('articles')
+        .select('*, categories(name, slug)')
+        .eq('status', 'published')
+        .order('published_at', { ascending: false });
+
+      if (error) {
+        document.getElementById('articles-grid').innerHTML = `
+          <div class="state-box" style="grid-column: 1 / -1;">
+            <h3>Помилка завантаження</h3>
+            <p>Перевірте підключення до бази даних.</p>
+          </div>`;
+        return;
+      }
+
+      allArticles = articles || [];
+      renderArticles();
+    }
+
+    function renderCategoryNav() {
+      const nav = document.getElementById('category-nav');
+      const pills = allCategories.map(cat => `
+        <button class="nav-pill" data-category="${cat.slug}">${escapeHtml(cat.name)}</button>
+      `).join('');
+
+      nav.innerHTML = `<button class="nav-pill active" data-category="all">Усі матеріали</button>` + pills;
+
+      nav.querySelectorAll('.nav-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          nav.querySelectorAll('.nav-pill').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentCategory = btn.dataset.category;
+          renderArticles();
         });
-      }, {
-        threshold: 0.12,
-        rootMargin: '0px 0px -30px 0px'
       });
+    }
 
-      revealElements.forEach((el, index) => {
-        if (el.classList.contains('principle-item') && !el.classList.contains('full-width')) {
-          const isSecondInRow = index % 2 === 1;
-          if (isSecondInRow) {
-            el.style.transitionDelay = '0.12s';
-          }
-        }
-        observer.observe(el);
-      });
-    });
+    function renderArticles() {
+      const featuredSection = document.getElementById('featured-section');
+      const featuredContainer = document.getElementById('featured-container');
+      const grid = document.getElementById('articles-grid');
+      const heading = document.getElementById('feed-heading');
+      const countEl = document.getElementById('articles-count');
+
+      let filtered = allArticles;
+      if (currentCategory !== 'all') {
+        filtered = allArticles.filter(a => a.categories && a.categories.slug === currentCategory);
+        const catObj = allCategories.find(c => c.slug === currentCategory);
+        heading.textContent = catObj ? catObj.name : 'Публікації';
+      } else {
+        heading.textContent = 'Останні публікації';
+      }
+
+      if (filtered.length === 0) {
+        featuredSection.style.display = 'none';
+        countEl.textContent = '0 матеріалів';
+        grid.innerHTML = `
+          <div class="state-box" style="grid-column: 1 / -1;">
+            <h3>У цій рубриці поки порожньо</h3>
+            <p>Редакція вже готує нові розбори та матеріали.</p>
+          </div>`;
+        return;
+      }
+
+      // Головний матеріал показуємо тільки на вкладці "Усі матеріали"
+      let feedList = filtered;
+      if (currentCategory === 'all') {
+        const featured = filtered.find(a => a.is_featured) || filtered[0];
+        feedList = filtered.filter(a => a.id !== featured.id);
+
+        featuredSection.style.display = 'block';
+        const catName = featured.categories ? featured.categories.name : 'Редакція';
+        const isSpecial = featured.article_type === 'special';
+
+        featuredContainer.innerHTML = `
+          <a href="./article.html?slug=${encodeURIComponent(featured.slug)}" class="featured-card">
+            <div class="featured-cover-wrap">
+              ${featured.cover_url ? `<img src="${escapeHtml(featured.cover_url)}" alt="${escapeHtml(featured.title)}">` : ''}
+            </div>
+            <div>
+              <div class="meta-badges">
+                ${isSpecial ? '<span class="badge-special">Спецпроєкт</span>' : ''}
+                <span class="badge-cat">${escapeHtml(catName)}</span>
+                <span class="meta-info">${formatDateUA(featured.published_at)} • ${featured.reading_time || 3} хв</span>
+              </div>
+              <h2 class="featured-title">${escapeHtml(featured.title)}</h2>
+              <p class="featured-lead">${escapeHtml(featured.lead || '')}</p>
+              <span class="read-link">Читати матеріал <span>→</span></span>
+            </div>
+          </a>
+        `;
+      } else {
+        featuredSection.style.display = 'none';
+      }
+
+      countEl.textContent = `${filtered.length} ${getPlural(filtered.length)}`;
+
+      if (feedList.length === 0) {
+        grid.innerHTML = '';
+        return;
+      }
+
+      grid.innerHTML = feedList.map(article => {
+        const catName = article.categories ? article.categories.name : 'Стаття';
+        const isSpecial = article.article_type === 'special';
+
+        return `
+          <a href="./article.html?slug=${encodeURIComponent(article.slug)}" class="article-card ${isSpecial ? 'is-special' : ''}">
+            ${article.cover_url ? `
+              <div class="card-cover">
+                <img src="${escapeHtml(article.cover_url)}" alt="${escapeHtml(article.title)}" loading="lazy">
+              </div>
+            ` : ''}
+            <div style="display:flex; flex-direction:column; flex:1;">
+              <div class="meta-badges">
+                ${isSpecial ? '<span class="badge-special">Спецпроєкт</span>' : ''}
+                <span class="badge-cat">${escapeHtml(catName)}</span>
+              </div>
+              <h3 class="card-title">${escapeHtml(article.title)}</h3>
+              <p class="card-lead">${escapeHtml(article.lead || '')}</p>
+              <div class="card-footer-meta">
+                <span>${escapeHtml(article.author_name)}</span>
+                <span>•</span>
+                <span>${formatDateUA(article.published_at)}</span>
+                <span>•</span>
+                <span>${article.reading_time || 3} хв</span>
+              </div>
+            </div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    function getPlural(n) {
+      const mod10 = n % 10;
+      const mod100 = n % 100;
+      if (mod10 === 1 && mod100 !== 11) return 'матеріал';
+      if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return 'матеріали';
+      return 'матеріалів';
+    }
+
+    document.addEventListener('DOMContentLoaded', loadHomePage);
   </script>
-
 </body>
 </html>
