@@ -208,7 +208,7 @@
       resize: none;
     }
 
-    /* Seamless Blocks (No clunky boxes!) */
+    /* Seamless Blocks */
     .blocks-flow {
       display: flex;
       flex-direction: column;
@@ -303,7 +303,7 @@
       margin-bottom: 8px;
     }
 
-    /* Bottom Floating Dock (Like CASES screenshot) */
+    /* Bottom Floating Dock */
     .bottom-add-dock {
       display: inline-flex;
       align-items: center;
@@ -404,7 +404,7 @@
       gap: 16px;
     }
 
-    /* Dropzone (CASES style) */
+    /* Dropzone */
     .cover-dropzone {
       border: 1.5px dashed var(--border-strong);
       border-radius: 16px;
@@ -466,7 +466,7 @@
       font-size: 0.8rem;
     }
 
-    /* Floating Preview Pill (Bottom Right like CASES) */
+    /* Floating Preview Pill */
     .preview-pill-btn {
       position: fixed;
       right: 28px;
@@ -647,12 +647,15 @@
 
             <div class="field-group" style="margin:0;">
               <label class="field-label">Джерело / кредит фото *</label>
-              <input type="text" id="art-cover-caption" class="input" placeholder="Обов'язково, якщо є фото">
+              <input type="text" id="art-cover-caption" class="input" placeholder="Колаж: Brandy • Джерело: ...">
             </div>
 
             <div class="field-group" style="margin:0;">
-              <label class="field-label">Alt-текст обкладинки (SEO) *</label>
-              <input type="text" id="art-cover-alt" class="input" placeholder="Опис зображення для пошуковиків">
+              <label class="field-label">
+                <span>Alt-текст обкладинки</span>
+                <span style="font-weight:400; color:var(--ink-subtle);">за потреби</span>
+              </label>
+              <input type="text" id="art-cover-alt" class="input" placeholder="Необов'язково: опис зображення для SEO">
             </div>
 
             <hr style="border:none; border-top:1px solid var(--border-subtle);">
@@ -737,7 +740,7 @@
     </main>
   </div>
 
-  <!-- Inline Formatting Popover (Bold, Italic, Link, Color Swatch, Font Preview) -->
+  <!-- Inline Formatting Popover -->
   <div class="inline-format-bar" id="inline-format-bar">
     <button type="button" class="fmt-btn" onmousedown="event.preventDefault(); execFmt('bold')"><b>B</b></button>
     <button type="button" class="fmt-btn" onmousedown="event.preventDefault(); execFmt('italic')"><i>I</i></button>
@@ -1007,7 +1010,7 @@
               <input type="file" accept="image/*" onchange="uploadBlockImg(event, ${idx}, 'url')" style="font-size:0.8rem; margin-bottom:8px;">
               <input type="text" class="input" value="${escapeHtml(b.url || '')}" oninput="blocks[${idx}].url=this.value" placeholder="URL зображення" style="margin-bottom:8px;">
               <input type="text" class="input" value="${escapeHtml(b.caption || '')}" oninput="blocks[${idx}].caption=this.value" placeholder="Джерело / підпис (обов'язково) *" style="margin-bottom:8px;">
-              <input type="text" class="input" value="${escapeHtml(b.alt || '')}" oninput="blocks[${idx}].alt=this.value" placeholder="Alt-опис для SEO *">
+              <input type="text" class="input" value="${escapeHtml(b.alt || '')}" oninput="blocks[${idx}].alt=this.value" placeholder="Alt-опис (необов'язково)">
               ${b.url ? `<img src="${escapeHtml(b.url)}" style="margin-top:10px; max-height:180px; border-radius:10px;">` : ''}
             </div>`;
         } else if (b.type === 'before_after') {
@@ -1069,7 +1072,6 @@
           </div>`;
       }).join('');
 
-      // Sync contenteditable & Slash commands
       container.querySelectorAll('.rich-editor-area').forEach(el => {
         el.addEventListener('input', () => {
           const idx = parseInt(el.dataset.idx, 10);
@@ -1102,7 +1104,7 @@
       renderBlocks();
     }
 
-    // Inline Rich Formatting (Bold, Italic, Link, Color Swatch, Font Badge)
+    // Inline Rich Formatting
     document.addEventListener('mouseup', () => {
       const sel = window.getSelection();
       const bar = document.getElementById('inline-format-bar');
@@ -1159,7 +1161,7 @@
       });
     }
 
-    // Smart Paste (keeps paragraphs & numbered/bulleted lists intact, cleans garbage tags)
+    // Smart Paste
     document.getElementById('paste-clean-btn').addEventListener('click', async () => {
       const raw = await navigator.clipboard.readText();
       if (!raw.trim()) return;
@@ -1354,20 +1356,19 @@
       return { html, readingTime: Math.max(1, Math.round(words / 180)) };
     }
 
-    // Media Credit & Alt Validation before Publishing
+    // Media Credit Validation before Publishing (Alt-text is optional)
     function validateMediaBeforePublish() {
       const coverUrl = document.getElementById('art-cover-url').value.trim();
       const coverCap = document.getElementById('art-cover-caption').value.trim();
-      const coverAlt = document.getElementById('art-cover-alt').value.trim();
 
-      if (coverUrl && (!coverCap || !coverAlt)) {
-        alert('Для публікації з обкладинкою обов’язково вкажіть її джерело (кредит) та Alt-текст для SEO.');
+      if (coverUrl && !coverCap) {
+        alert('Для публікації з обкладинкою обов’язково вкажіть її джерело або кредит (наприклад: Колаж: Brandy • Джерело: ...).');
         return false;
       }
 
       for (const b of blocks) {
-        if (b.type === 'image' && b.url && (!b.caption?.trim() || !b.alt?.trim())) {
-          alert('Для кожної ілюстрації в тексті вкажіть джерело (підпис) та Alt-текст.');
+        if (b.type === 'image' && b.url && !b.caption?.trim()) {
+          alert('Для кожної ілюстрації в тексті вкажіть джерело або підпис.');
           return false;
         }
       }
