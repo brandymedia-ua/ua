@@ -40,7 +40,7 @@
     .container {
       max-width: 920px;
       margin: 0 auto;
-      padding: 64px 28px 88px;
+      padding: 64px 28px 104px;
     }
 
     /* Logo Hero */
@@ -182,9 +182,62 @@
       letter-spacing: -0.02em;
     }
 
+    /* Fixed Bottom-Left CASES Media Badge */
+    .cases-badge {
+      position: fixed;
+      left: 24px;
+      bottom: 24px;
+      z-index: 100;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      background-color: rgba(222, 220, 214, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 100px;
+      color: var(--ink-color);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      box-shadow: 0 4px 16px rgba(27, 27, 27, 0.06);
+      transition: background-color 0.25s ease,
+                  color 0.25s ease,
+                  transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.25s ease;
+    }
+
+    .cases-badge:hover {
+      background-color: var(--ink-color);
+      color: var(--bg-color);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(27, 27, 27, 0.14);
+    }
+
+    .cases-badge-logo {
+      height: 12px;
+      width: auto;
+      display: block;
+      fill: currentColor;
+    }
+
+    .cases-badge-arrow {
+      font-size: 0.9rem;
+      line-height: 1;
+      opacity: 0.7;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .cases-badge:hover .cases-badge-arrow {
+      transform: translate(2px, -2px);
+      opacity: 1;
+    }
+
     @media (max-width: 720px) {
       .container {
-        padding: 44px 20px 64px;
+        padding: 44px 20px 96px;
       }
 
       .intro-card {
@@ -200,6 +253,17 @@
 
       .principle-item.full-width {
         padding-top: 0;
+      }
+
+      .cases-badge {
+        left: 16px;
+        bottom: 16px;
+        padding: 9px 14px;
+        font-size: 0.78rem;
+      }
+
+      .cases-badge-logo {
+        height: 11px;
       }
     }
   </style>
@@ -288,6 +352,24 @@
       <span><strong>brandy</strong> &nbsp;•&nbsp; Студентське медіа про маркетинг</span>
     </footer>
   </main>
+
+  <!-- Fixed CASES Media Badge -->
+  <a href="https://cases.media/brandy" target="_blank" rel="noopener noreferrer" class="cases-badge" aria-label="Сторінка Brandy на CASES Media">
+    <span>Ми на CASES</span>
+    <svg class="cases-badge-logo" viewBox="0 0 540 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- C -->
+      <path d="M50 0A50 50 0 1 0 85.36 85.36L50 50L85.36 14.64A49.8 49.8 0 0 0 50 0Z"/>
+      <!-- A -->
+      <polygon points="155,0 108,100 202,100"/>
+      <!-- S -->
+      <path d="M225 50A45 45 0 0 1 315 50H293A23 23 0 0 0 247 50H225ZM305 50A45 45 0 0 1 215 50H237A23 23 0 0 0 283 50H305Z"/>
+      <!-- E -->
+      <polygon points="375,0 425,50 375,100 325,50"/>
+      <!-- S -->
+      <path d="M445 50A45 45 0 0 1 535 50H513A23 23 0 0 0 467 50H445ZM525 50A45 45 0 0 1 435 50H457A23 23 0 0 0 503 50H525Z"/>
+    </svg>
+    <span class="cases-badge-arrow">↗</span>
+  </a>
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
