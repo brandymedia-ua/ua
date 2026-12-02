@@ -77,7 +77,7 @@ function renderBaseFooter() {
           </div>
 
           <div>
-            <div class="footer-col-title">Видання</div>
+            <div class="footer-col-title"></div>
             <ul class="footer-links">
               <li><a href="./index.html">Головна сторінка</a></li>
               <li><a href="./manifesto.html">Маніфест редакції</a></li>
@@ -98,7 +98,6 @@ function renderBaseFooter() {
 
         <div class="footer-bottom">
           <span>© 2026 Brandy. Усі права захищено.</span>
-          <span>Працюємо за стандартами журналістської етики</span>
         </div>
       </div>
     </footer>
