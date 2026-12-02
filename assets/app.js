@@ -77,7 +77,7 @@ function renderBaseFooter() {
           </div>
 
           <div>
-            <div class="footer-col-title"></div>
+            <div class="footer-col-title">ㅤ</div>
             <ul class="footer-links">
               <li><a href="./index.html">Головна сторінка</a></li>
               <li><a href="./manifesto.html">Маніфест редакції</a></li>
